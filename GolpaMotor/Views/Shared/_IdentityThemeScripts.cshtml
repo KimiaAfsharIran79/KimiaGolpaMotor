@@ -1,0 +1,41 @@
+@* Identity theme scripts and small helpers *@
+<script src="~/topkala-admin_c1l4/topkala-admin/bower_components/jquery/dist/jquery.min.js"></script>
+<script src="~/topkala-admin_c1l4/topkala-admin/bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+<script src="~/topkala-admin_c1l4/topkala-admin/plugins/iCheck/icheck.min.js"></script>
+<script src="~/topkala-admin_c1l4/topkala-admin/dist/js/adminlte.min.js"></script>
+
+<script>
+    // initialize iCheck on inputs
+    $(function () {
+        if ($.fn.iCheck) {
+            $('input').iCheck({
+                checkboxClass: 'icheckbox_square-blue',
+                radioClass: 'iradio_square-blue',
+                increaseArea: '20%'
+            });
+        }
+    });
+
+    // dynamic city loading when province changes
+    $(function () {
+        $(document).on('change', 'select[name="Input.ProvinceID"]', function () {
+            var provinceId = $(this).val();
+            var citySelect = $('select[name="Input.CityID"]');
+            citySelect.prop('disabled', true);
+            citySelect.empty();
+            if (!provinceId) {
+                citySelect.prop('disabled', false);
+                return;
+            }
+            $.getJSON('/api/location/cities/' + provinceId, function (data) {
+                citySelect.append($('<option>').val('').text('Select city'));
+                $.each(data, function (i, item) {
+                    citySelect.append($('<option>').val(item.cityID).text(item.name));
+                });
+                citySelect.prop('disabled', false);
+            }).fail(function () {
+                citySelect.prop('disabled', false);
+            });
+        });
+    });
+</script>

@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GolpaMotor</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @* <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> *@
+    @* <link rel="stylesheet" href="~/GolpaMotor.styles.css" asp-append-version="true" /> *@
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
+    @{
+        var bodyClass = (ViewData["BodyClass"] as string) ?? string.Empty;
+        var useTemplate = bodyClass.Contains("login-page") || bodyClass.Contains("register-page");
+    }
+    @if (useTemplate)
+    {
+        @await Html.PartialAsync("_IdentityThemeHeadImports")
+    }
+</head>
+@* <body class="@(ViewData["BodyClass"] ?? string.Empty)"> *@
+    <body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow ">
+            <div class="container-fluid topbar">
+                <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon text-light"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><div class="logo">GOLPA <span>MOTOR</span></div></a>
+                     <input class="search" placeholder="جستوجو برای محصول...">
+                    <a class="nav-link cardRegister" asp-area="Identity" asp-page="/Account/Login">ثبت کارت گارانتی</a>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid">
+        <main role="main" class="pb-1">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="pull-right hidden-xs">
+                GolpaMotor
+            </div>
+            <strong>&copy; 2026 <a asp-area="" asp-controller="Home" asp-action="Index">GolpaMotor</a>.</strong>
+        </div>
+    </footer>
+
+    <!-- Site scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @{
+        var bodyClass = (ViewData["BodyClass"] as string) ?? string.Empty;
+        var useTemplate = bodyClass.Contains("login-page") || bodyClass.Contains("register-page");
+    }
+    @if (useTemplate)
+    {
+        @await Html.PartialAsync("_IdentityThemeScripts")
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

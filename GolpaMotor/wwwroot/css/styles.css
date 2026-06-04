@@ -1,0 +1,129 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+
+@font-face {
+  font-family: 'VazirFD';
+  src: url('/fonts/Vazir-FD-WOL.woff2') format('woff2'),
+       url('/fonts/Vazir-FD-WOL.woff') format('woff'),
+       url('/fonts/Vazir-FD-WOL.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VazirFD';
+  src: url('/fonts/Vazir-Bold-FD-WOL.woff2') format('woff2'),
+       url('/fonts/Vazir-Bold-FD-WOL.woff') format('woff'),
+       url('/fonts/Vazir-Bold-FD-WOL.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+--navy:#04264e;
+--orange:#eb792d;
+--accent:#dc6532;
+--white:#fff;
+--dark:#212121;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'VazirFD'
+}
+body {
+
+    background: #04264e;
+    color: var(--dark);
+    font-family: 'VazirFD', 'iranssance', 'Segoe UI', Tahoma, sans-serif;
+    font-weight: 400;
+    direction: rtl;
+}
+.topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.logo {
+    flex-basis:30%;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+}
+.logo span{color:var(--orange)}
+.search {
+    flex-basis: 50%;
+    padding: 14px;
+    border: 0;
+    border-radius: 5px;
+    outline: none;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+    margin-right: 20px;
+    width: 100%;
+}
+.cardRegister {
+    font-weight: 600;
+    color: var(--orange);
+}
+.nav {
+    display: flex;
+    gap: 24px;
+    background: #062d59;
+    color: #fff;
+    padding: 16px 40px
+}
+.hero{background:linear-gradient(90deg,#021b38,#04264e);color:#fff;display:flex;align-items:center;padding:60px 40px}
+.hero img{width:60%;border-radius:5px}
+.hero-text{width:45%}
+.hero h1 {
+    font-size: 38px;
+    font-weight:800;
+    line-height: 80px;
+    margin-bottom: 20px;
+}
+.hero h1 span{color:var(--orange)}
+.hero button {
+    margin-top: 20px;
+    background: var(--orange);
+    border: 0;
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+.categories,.trust{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:40px}
+.card,.product,.trust div{background:#fff;padding:30px;border-radius:10px;text-align:center}
+.products{padding:20px 40px}
+.products h2{margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+footer{background:var(--navy);color:#fff;padding:40px;text-align:center}
+@media(max-width:900px){
+.hero{flex-direction:column}.hero-text,.hero img{width:100%}
+.categories,.grid,.trust{grid-template-columns:1fr 1fr}
+}
