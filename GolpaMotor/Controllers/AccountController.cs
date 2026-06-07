@@ -1,13 +1,14 @@
-using System.Threading.Tasks;
+using DataAccess.Services;
 using DomainModel.Models;
 using GolpaMotor.Models.ViewModels.UserManagement;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Identity.UI.Services;
-using DataAccess.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-using System.Security.Claims;
+using System.Threading.Tasks;
 
 namespace GolpaMotor.Controllers
 {
@@ -17,8 +18,8 @@ namespace GolpaMotor.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IEmailSender _emailSender;
-        private readonly DomainModel.Models.GolpaMotorDbContext _db;
-        private readonly Microsoft.AspNetCore.Identity.RoleManager<IdentityRole> _roleManager;
+        private readonly GolpaMotorDbContext _db;
+        private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IUserRepository _userRepository;
 
         public AccountController(UserManager<ApplicationUser> userManager, IUserRepository userRepository, SignInManager<ApplicationUser> signInManager, IEmailSender emailSender, DomainModel.Models.GolpaMotorDbContext db, Microsoft.AspNetCore.Identity.RoleManager<IdentityRole> roleManager)
@@ -31,7 +32,37 @@ namespace GolpaMotor.Controllers
             _userRepository = userRepository;
         }
 
-  
+        private async Task<SelectList> BindProvince()
+        {
+            var provinces = await _userRepository.GetProvinces();
+            provinces.Insert(0, new Province { ProvinceID = -1, Name = "انتخاب استان" });
+            SelectList lst = new SelectList(provinces, "ProvinceID", "Name");
+            return lst;
+        }
+        private async Task<List<SelectListItem>> BindRoles()
+        {
+            var roles = await _roleManager.Roles
+                .Select(r => new SelectListItem{Value = r.Name,Text = r.Name}).ToListAsync();
+
+            roles.Insert(0, new SelectListItem{Value = "",Text = "انتخاب نقش"});
+
+            return roles;
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCitiesByProvince(int provinceId)
+        {
+            var cities = await _userRepository.GetCitiesByProvinceId(provinceId);
+
+            if (cities == null || !cities.Any())
+            {
+                return Json(new { success = false, data = new List<object>(), message = "شهری یافت نشد" });
+            }
+
+            return Json(new { success = true, data = cities });
+        }
+        [AllowAnonymous]
         [HttpGet("Admin")]
         public async Task<IActionResult> Index()
         {
@@ -44,6 +75,7 @@ namespace GolpaMotor.Controllers
                     FirstName = u.FirstName,
                     LastName = u.LastName,
                     RegisterDate = u.RegisterDate,
+                    EmailAddress=u.EmailAddress,
                     Province = u.Province,
                     City = u.City,
                     PhoneNumber = u.PhoneNumber
@@ -56,7 +88,7 @@ namespace GolpaMotor.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult Login(string returnUrl = "Account/Index")
+        public IActionResult Login(string returnUrl = "/Account/Index")
         {
             var vm = new LoginViewModel { ReturnUrl = returnUrl };
             return View(vm);
@@ -83,15 +115,16 @@ namespace GolpaMotor.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult Register(string returnUrl = null)
+        public async Task<IActionResult> Register(string returnUrl = null)
         {
-            var vm = new RegisterViewModel { ReturnUrl = returnUrl };
-            vm.Provinces = _db.Provinces.Select(p => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(p.Name, p.ProvinceID.ToString())).ToList();
-            // populate roles
-            vm.Roles = _roleManager.Roles.Select(r => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(r.Name, r.Name)).ToList();
+            var vm = new RegisterViewModel { 
+                Provinces=await BindProvince(),
+                Roles=await BindRoles(),
+                Cities = new List<SelectListItem>(),
+                ReturnUrl = returnUrl };
+  
             return View(vm);
         }
-
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -99,75 +132,47 @@ namespace GolpaMotor.Controllers
         {
             if (!ModelState.IsValid)
             {
-                model.Provinces = _db.Provinces.Select(p => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(p.Name, p.ProvinceID.ToString())).ToList();
-                if (model.ProvinceID.HasValue)
-                {
-                    model.Cities = _db.Cities.Where(c => c.ProvinceID == model.ProvinceID.Value)
-                        .Select(c => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(c.Name, c.CityID.ToString())).ToList();
-                }
-                model.Roles = _roleManager.Roles.Select(r => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(r.Name, r.Name)).ToList();
+                model.Provinces = await BindProvince();
+                model.Roles = await BindRoles();
+                model.Cities = new List<SelectListItem>();
                 return View(model);
             }
 
-            // Validate selected province and city
             if (!model.ProvinceID.HasValue)
-            {
-                ModelState.AddModelError("ProvinceID", "Please select a province.");
-            }
+                ModelState.AddModelError("ProvinceID", "لطفا استان را انتخاب کنید");
             if (!model.CityID.HasValue)
-            {
-                ModelState.AddModelError("CityID", "Please select a city.");
-            }
-            if (!ModelState.IsValid)
-            {
-                model.Provinces = _db.Provinces.Select(p => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(p.Name, p.ProvinceID.ToString())).ToList();
-                if (model.ProvinceID.HasValue)
-                {
-                    model.Cities = _db.Cities.Where(c => c.ProvinceID == model.ProvinceID.Value)
-                        .Select(c => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(c.Name, c.CityID.ToString())).ToList();
-                }
-                model.Roles = _roleManager.Roles.Select(r => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(r.Name, r.Name)).ToList();
-                return View(model);
-            }
+                ModelState.AddModelError("CityID", "لطفا یک شهر انتخاب کنید.");
 
-            var city = await _db.Cities.FindAsync(model.CityID.Value);
-            if (city == null || city.ProvinceID != model.ProvinceID.Value)
+            var user = new ApplicationUser
             {
-                ModelState.AddModelError(string.Empty, "Selected city is invalid for the selected province.");
-                model.Provinces = _db.Provinces.Select(p => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(p.Name, p.ProvinceID.ToString())).ToList();
-                model.Cities = _db.Cities.Where(c => c.ProvinceID == model.ProvinceID.Value).Select(c => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(c.Name, c.CityID.ToString())).ToList();
-                model.Roles = _roleManager.Roles.Select(r => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(r.Name, r.Name)).ToList();
-                return View(model);
-            }
+                UserName = model.Email,
+                Email = model.Email,
+                EmailConfirmed = true,
+                PhoneNumber = model.PhoneNumber,
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                ProvinceID = model.ProvinceID.Value,
+                CityID = model.CityID.Value
+            };
 
-            var user = new ApplicationUser { UserName = model.Email, Email = model.Email, PhoneNumber = model.PhoneNumber, FirstName = model.FirstName, LastName = model.LastName, ProvinceID = model.ProvinceID.Value, CityID = model.CityID.Value };
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
-                // generate email confirmation token and send email if needed
-                var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-                var confirmUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, token }, Request.Scheme);
-                await _emailSender.SendEmailAsync(user.Email, "Confirm your email", $"Please confirm your account by <a href=\"{confirmUrl}\">clicking here</a>.");
+                if (!string.IsNullOrEmpty(model.Role) && await _roleManager.RoleExistsAsync(model.Role))
+                {
+                    await _userManager.AddToRoleAsync(user, model.Role);
+                }
 
                 await _signInManager.SignInAsync(user, isPersistent: false);
-                // assign role if provided
-                if (!string.IsNullOrEmpty(model.Role))
-                {
-                    // ensure role exists
-                    if (await _roleManager.RoleExistsAsync(model.Role))
-                    {
-                        await _userManager.AddToRoleAsync(user, model.Role);
-                    }
-                }
-                if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
-                    return Redirect(model.ReturnUrl);
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Account");
             }
 
             foreach (var error in result.Errors)
-            {
                 ModelState.AddModelError(string.Empty, error.Description);
-            }
+
+            model.Provinces = await BindProvince();
+            model.Roles = await BindRoles();
+            model.Cities = new List<SelectListItem>();
 
             return View(model);
         }
@@ -284,15 +289,7 @@ namespace GolpaMotor.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        [HttpGet]
-        public IActionResult Cities(int provinceId)
-        {
-            var cities = _db.Cities.Where(c => c.ProvinceID == provinceId)
-                .Select(c => new { id = c.CityID, name = c.Name })
-                .ToList();
-            return Json(cities);
-        }
-
+   
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]

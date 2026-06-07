@@ -11,14 +11,16 @@ namespace DataAccess.Repositories
     public class UserRepository : IUserRepository
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly GolpaMotorDbContext _db;
 
-        public UserRepository(UserManager<ApplicationUser> userManager)
+        public UserRepository(UserManager<ApplicationUser> userManager, GolpaMotorDbContext db)
         {
             _userManager = userManager;
+            _db = db;
         }
 
 
-public async Task<List<UserListItems>> GetAllUsers()
+        public async Task<List<UserListItems>> GetAllUsers()
     {
         return await _userManager.Users
             .Select(u => new UserListItems
@@ -27,22 +29,19 @@ public async Task<List<UserListItems>> GetAllUsers()
                 LastName = u.LastName,
                 RegisterDate = u.RegisterDate,
                 Province = u.Province.Name,
+                EmailAddress=u.Email,
                 City = u.City.Name,
                 PhoneNumber = u.PhoneNumber
             })
             .ToListAsync();
     }
-
-    public IEnumerable<ApplicationUser> ToDbModel()
+        public async Task<List<City>> GetCitiesByProvinceId(int provinceId)
         {
-            throw new NotImplementedException();
+            return await _db.Cities.Where(c => c.ProvinceID == provinceId).ToListAsync();
         }
-
-
-        public IEnumerable<UserListItems> ToViewModel(IEnumerable<ApplicationUser> dbUsers)
+        public async Task<List<Province>> GetProvinces()
         {
-            throw new NotImplementedException();
+            return await _db.Provinces.ToListAsync();
         }
-
     }
 }

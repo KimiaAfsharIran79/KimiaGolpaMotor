@@ -56,7 +56,53 @@
     </div>
 </div>
 
-@section Scripts {
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const get_cities = "GetCitiesByProvince";
+
+        $(document).on("change", "#provinceSelect", function () {
+
+            let provinceId = $(this).val();
+
+            $("#citySelect").empty();
+            $("#citySelect").append('<option value="">شهر</option>');
+
+            if (!provinceId)
+                return;
+
+            $.get("/Account/GetCitiesByProvince",
+                { provinceId: provinceId },
+                function (op) {
+
+                    if (op.success.toString() === "true") {
+
+                        $.each(op.data, function (i, item) {
+
+                            const cityId = item.cityID || item.CityID;
+                            const cityName = item.name || item.Name;
+
+                            $("#citySelect").append(
+                                `<option value="${cityId}">
+                                            ${cityName}
+                                         </option>`
+                            );
+                        });
+
+                    } else {
+                        alert(op.message);
+                    }
+                });
+        });
+
+    </script>
+}
+
+
+@* @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
         (function(){
@@ -81,4 +127,4 @@
             });
         })();
     </script>
-}
+} *@

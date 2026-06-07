@@ -16,6 +16,7 @@ namespace DomainModel.ViewModels
         public string? Province { get; set; }
 
         public string? City { get; set; }
+        public string EmailAddress { get; set; }
 
         public string PhoneNumber { get; set; }
         public DateTime RegisterDate { get; set; } = DateTime.Now;

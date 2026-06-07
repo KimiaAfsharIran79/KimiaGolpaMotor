@@ -8,8 +8,8 @@ namespace DataAccess.Services
 {
     public interface IUserRepository
     {
-        IEnumerable<UserListItems> ToViewModel(IEnumerable<ApplicationUser> dbUsers);
-        IEnumerable<ApplicationUser> ToDbModel();
+        Task<List<Province>> GetProvinces();
+        Task<List<City>> GetCitiesByProvinceId(int provinceId);
         Task<List<UserListItems>> GetAllUsers();
       
     }

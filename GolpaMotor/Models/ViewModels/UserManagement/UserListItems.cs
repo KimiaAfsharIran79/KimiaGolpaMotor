@@ -19,7 +19,7 @@ namespace GolpaMotor.Models.ViewModels.UserManagement
             ErrorMessage = "Invalid email address.")]
         [StringLength(14, MinimumLength = 12)]
         [Display(Name = "ایمیل")]
-        public string EmailAddress { get; set; } = null!;
+        public string EmailAddress { get; set; } = null;
 
         [RegularExpression("/^(\\+\\d{1,3}[- ]?)?\\d{10}$/")]
         [StringLength(14, MinimumLength = 12)]
