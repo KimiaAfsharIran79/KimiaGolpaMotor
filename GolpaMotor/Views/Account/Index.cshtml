@@ -1,0 +1,11 @@
+﻿@using System.ComponentModel
+@model IEnumerable<GolpaMotor.Models.ViewModels.UserManagement.UserListItems>
+
+
+<div class="container">
+    @await Component.InvokeAsync("UserList",Model)
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

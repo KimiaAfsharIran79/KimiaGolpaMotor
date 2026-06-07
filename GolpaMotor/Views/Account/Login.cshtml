@@ -1,0 +1,32 @@
+@model GolpaMotor.Models.ViewModels.UserManagement.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <h2>ورود</h2>
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-2">
+                <input asp-for="Email" class="form-control" placeholder="ایمیل" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <input asp-for="Password" type="password" class="form-control" placeholder="رمز عبور" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="mb-2 form-check">
+                <input asp-for="RememberMe" class="form-check-input" /> <label class="form-check-label">Remember me</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">ورود</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    
+        <partial name="_ValidationScriptsPartial" />
+    
+}

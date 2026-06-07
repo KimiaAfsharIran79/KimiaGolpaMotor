@@ -20,7 +20,6 @@ namespace GolpaMotor.HostedServices
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            // Run seeding once during startup
             try
             {
                 using var scope = _services.CreateScope();

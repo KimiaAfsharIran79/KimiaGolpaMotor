@@ -7,20 +7,14 @@ using System.Threading.Tasks;
 
 namespace Framework.Common
 {
-    public class OperationResult
+    public class OperationResult(string operationName)
     {
         public int? RecordID { get; set; }
-        public string OperationName { get;private set; }
-        public DateTime OperationDate { get;private set; }
-        public bool Success { get; private set; }
+        public string OperationName { get; private set; } = operationName;
+        public DateTime OperationDate { get; private set; } = DateTime.Now;
+        public bool Success { get; private set; } = false;
         public string Message { get; private set; }
-        //public HttpStatusCode? StatusCode { get; set; }
-        public OperationResult(string operationName)
-        {
-            this.OperationDate = DateTime.Now;
-            this.OperationName = operationName;
-            this.Success = false;
-        }
+
         public OperationResult ToSuccess(string message)
         {
             this.Success = true;

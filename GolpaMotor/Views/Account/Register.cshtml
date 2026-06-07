@@ -1,0 +1,84 @@
+@model GolpaMotor.Models.ViewModels.UserManagement.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>ثبت نام</h2>
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-2">
+                <input asp-for="FirstName" class="form-control" placeholder="نام" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <input asp-for="LastName" class="form-control" placeholder="نام خانوادگی" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <input asp-for="Email" class="form-control" placeholder="ایمیل" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <input asp-for="PhoneNumber" class="form-control" placeholder="موبایل" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <label>استان</label>
+                <select asp-for="ProvinceID" asp-items="Model.Provinces" class="form-control" id="provinceSelect">
+                    <option value="">استان</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label>شهر</label>
+                <select asp-for="CityID" asp-items="Model.Cities" class="form-control" id="citySelect">
+                    <option value="">شهر</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label>Role</label>
+                <select asp-for="Role" asp-items="Model.Roles" class="form-control">
+                    <option value="">نقش کاربر</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <input asp-for="Password" type="password" class="form-control" placeholder="رمز عبور" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="تکرار رمز عبور" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <button type="submit" class="btn btn-primary">ثبت نام</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function(){
+            const provinceSelect = document.getElementById('provinceSelect');
+            const citySelect = document.getElementById('citySelect');
+            provinceSelect?.addEventListener('change', function(){
+                const pid = this.value;
+                citySelect.innerHTML = '<option value="">Loading...</option>';
+                fetch('/Account/Cities?provinceId=' + pid)
+                    .then(r => r.json())
+                    .then(data => {
+                        citySelect.innerHTML = '<option value="">Select city</option>';
+                        data.forEach(c => {
+                            const opt = document.createElement('option');
+                            opt.value = c.id; opt.text = c.name;
+                            citySelect.appendChild(opt);
+                        });
+                    })
+                    .catch(() => {
+                        citySelect.innerHTML = '<option value="">Error</option>';
+                    });
+            });
+        })();
+    </script>
+}

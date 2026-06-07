@@ -17,6 +17,15 @@ namespace GolpaMotor.Controllers
         {
             return View();
         }
+        //public IActionResult LoginComponent()
+        //{
+        //    return ViewComponent("Login");
+        //}
+        [HttpPost]
+        public IActionResult CardRegisteration()
+        {
+            return View();
+        }
 
         public IActionResult Privacy()
         {

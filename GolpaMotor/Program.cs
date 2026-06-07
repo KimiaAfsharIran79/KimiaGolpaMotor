@@ -67,18 +67,6 @@ app.UseStaticFiles(new StaticFileOptions
     ContentTypeProvider = fontProvider
 });
 
-//app.UseStaticFiles(new StaticFileOptions
-//{   
-//    // Ensure the Images directory exists so PhysicalFileProvider won't throw
-//    var imagesPath = Path.Combine(app.Environment.ContentRootPath, "Images");
-//    if (!System.IO.Directory.Exists(imagesPath))
-//    {
-//        System.IO.Directory.CreateDirectory(imagesPath);
-//    }
-//    FileProvider = new PhysicalFileProvider(imagesPath),
-//    RequestPath = "/images"
-//});
-
 app.UseRouting();
 
 app.UseAuthentication();

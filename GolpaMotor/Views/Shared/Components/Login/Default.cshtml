@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Identity
+@using DomainModel.Models
+
+
+<div>
+        <div class="card p-3">
+            <h5>ورود</h5>
+            <form asp-controller="Account" asp-action="Login" method="post" class="d-flex flex-column">
+                <input name="email" placeholder="ایمیل" class="form-control mb-2" />
+                <input name="password" placeholder="رمز عبور" type="password" class="form-control mb-2" />
+                <button type="submit" class="btn btn-primary mb-2">ورود</button>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-link">ثبت نام</a>
+            </form>
+        </div>
+ 
+</div>
+

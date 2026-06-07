@@ -7,21 +7,37 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">سلام @User.Identity?.Name!</a>
+        <a  class="nav-link text-light" asp-controller="Account" asp-action="Manage" title="Manage">سلام @User.Identity?.Name!</a>
     </li>
     <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">خروج</button>
+        <form  class="form-inline" asp-controller="Account" asp-action="Logout" method="post" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button  type="submit" class="nav-link btn btn-link text-light">خروج</button>
         </form>
     </li>
 }
 else
 {
     <li class="nav-item">
-        <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Register">ثبت نام</a>
+        <a class="nav-link text-light" asp-controller="Account" asp-action="Register">ثبت نام</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Login">ورود</a>
+            <button class="btn text-light bg-transparent no-border btn-outline-light" id="loginBtn">ورود</button>
+
+            <div id="loginModal" class="modal" tabindex="-1" role="dialog" style="display:none;">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">ورود</h5>
+                            <button type="button" class="text-light bg-transparent btn-close no-border  btn-outline-light" aria-label="Close" id="closeLogin"></button>
+                        </div>
+                        <div class="modal-body">
+                            @await Component.InvokeAsync("Login")
+                        </div>
+                    </div>
+                </div>
+            </div>
+
     </li>
+ 
 }
 </ul>

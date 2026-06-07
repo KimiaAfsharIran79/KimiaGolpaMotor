@@ -1,6 +1,8 @@
 using DataAccess.Services;
 using DomainModel.Models;
+using DomainModel.ViewModels;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -15,69 +17,32 @@ namespace DataAccess.Repositories
             _userManager = userManager;
         }
 
-        public async Task<ApplicationUser?> FindByIdAsync(string id)
-        {
-            return await _userManager.FindByIdAsync(id);
-        }
 
-        public async Task<ApplicationUser?> FindByEmailAsync(string email)
-        {
-            return await _userManager.FindByEmailAsync(email);
-        }
-
-        public async Task<IdentityResult> CreateAsync(ApplicationUser user, string? password = null)
-        {
-            if (password == null)
+public async Task<List<UserListItems>> GetAllUsers()
+    {
+        return await _userManager.Users
+            .Select(u => new UserListItems
             {
-                return await _userManager.CreateAsync(user);
-            }
+                FirstName = u.FirstName,
+                LastName = u.LastName,
+                RegisterDate = u.RegisterDate,
+                Province = u.Province.Name,
+                City = u.City.Name,
+                PhoneNumber = u.PhoneNumber
+            })
+            .ToListAsync();
+    }
 
-            return await _userManager.CreateAsync(user, password);
-        }
-
-        public async Task<IdentityResult> UpdateAsync(ApplicationUser user)
+    public IEnumerable<ApplicationUser> ToDbModel()
         {
-            return await _userManager.UpdateAsync(user);
+            throw new NotImplementedException();
         }
 
-        public async Task<IdentityResult> DeleteAsync(ApplicationUser user)
+
+        public IEnumerable<UserListItems> ToViewModel(IEnumerable<ApplicationUser> dbUsers)
         {
-            return await _userManager.DeleteAsync(user);
+            throw new NotImplementedException();
         }
 
-        public async Task<bool> CheckPasswordAsync(ApplicationUser user, string password)
-        {
-            return await _userManager.CheckPasswordAsync(user, password);
-        }
-
-        public async Task<IList<string>> GetRolesAsync(ApplicationUser user)
-        {
-            return await _userManager.GetRolesAsync(user);
-        }
-
-        public async Task<IdentityResult> AddToRoleAsync(ApplicationUser user, string role)
-        {
-            return await _userManager.AddToRoleAsync(user, role);
-        }
-
-        public async Task<string> GenerateEmailConfirmationTokenAsync(ApplicationUser user)
-        {
-            return await _userManager.GenerateEmailConfirmationTokenAsync(user);
-        }
-
-        public async Task<IdentityResult> ConfirmEmailAsync(ApplicationUser user, string token)
-        {
-            return await _userManager.ConfirmEmailAsync(user, token);
-        }
-
-        public async Task<string> GeneratePasswordResetTokenAsync(ApplicationUser user)
-        {
-            return await _userManager.GeneratePasswordResetTokenAsync(user);
-        }
-
-        public async Task<IdentityResult> ResetPasswordAsync(ApplicationUser user, string token, string newPassword)
-        {
-            return await _userManager.ResetPasswordAsync(user, token, newPassword);
-        }
     }
 }

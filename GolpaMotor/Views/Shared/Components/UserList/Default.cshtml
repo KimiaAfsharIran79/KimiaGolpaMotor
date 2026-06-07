@@ -1,0 +1,39 @@
+@model IEnumerable<GolpaMotor.Models.ViewModels.UserManagement.UserListItems>
+
+<div class="user-list">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.FirstName)</th>
+                <th>@Html.DisplayNameFor(m => m.LastName)</th>
+                <th>@Html.DisplayNameFor(m => m.EmailAddress)</th>
+                <th>@Html.DisplayNameFor(m => m.PhoneNumber)</th>
+                <th>@Html.DisplayNameFor(m => m.RegisterDate)</th>
+                <th>@Html.DisplayNameFor(m => m.Province)</th>
+                <th>@Html.DisplayNameFor(m => m.City)</th>
+
+                @* <th>@Html.DisplayNameFor(m => m.First().FirstName)</th>
+                <th>@Html.DisplayNameFor(m => m.First().LastName)</th>
+                <th>@Html.DisplayNameFor(m => m.First().EmailAddress)</th>
+                <th>@Html.DisplayNameFor(m => m.First().PhoneNumber)</th>
+                <th>@Html.DisplayNameFor(m => m.First().RegisterDate)</th>
+                <th>@Html.DisplayNameFor(m => m.First().Province)</th>
+                <th>@Html.DisplayNameFor(m => m.First().City)</th> *@
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FirstName</td>
+                    <td>@user.LastName</td>
+                    <td>@user.EmailAddress</td>
+                    <td>@user.PhoneNumber</td>
+                    <td>@user.RegisterDate</td>
+                    <td>@user.Province</td>
+                    <td>@user.City</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

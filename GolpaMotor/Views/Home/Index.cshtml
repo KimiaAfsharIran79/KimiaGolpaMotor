@@ -5,7 +5,6 @@
 <nav class="nav">
     <a>محصولات</a><a>خانه</a><a>درباره ما</a><a>وبلاگ</a><a>تماس با ما</a>
 </nav>
-
 <section class="hero">
     <div class="hero-text">
         <h1>تولید کننده برتر قطعات <br><span>دارای ضمانت بی قید و شرط</span></h1>
@@ -21,4 +20,14 @@
     <div>ارسال سریع</div>
     <div>خدمات پس از فروش</div>
 </section>
+
+@if (User.IsInRole("Admin"))
+{
+    <section class="admin-layer mt-4 p-3 border">
+        <h3>پنل مدیریت</h3>
+        <p>دسترسی‌های مدیریتی اینجا نمایش داده می‌شود.</p>
+        <a asp-area="" asp-controller="Admin" asp-action="Index" class="btn btn-primary">رفتن به مدیریت</a>
+    </section>
+}
+
 

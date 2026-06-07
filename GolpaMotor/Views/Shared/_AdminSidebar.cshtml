@@ -20,8 +20,16 @@
       </div>
     </form>
 
+    @* @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+    {
+        <div class="sidebar-section">
+            @await Component.InvokeAsync("UserList")
+        </div>
+    } *@
+
     <ul class="sidebar-menu" data-widget="tree">
       <li class="header">منو</li>
+            <li class="header">@await Html.PartialAsync("_ManageNav")</li>
       <li class="active"><a asp-area="" asp-controller="Home" asp-action="Index"><i class="fa fa-dashboard"></i> <span>داشبورد</span></a></li>
       <li><a asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa fa-link"></i> <span>حریم خصوصی</span></a></li>
     </ul>
