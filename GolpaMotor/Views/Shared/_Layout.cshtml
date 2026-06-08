@@ -1,35 +1,29 @@
 ﻿<!DOCTYPE html>
 <html lang="fa">
 <head>
+    
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - GolpaMotor</title>
     <link href="~/lib/font-awesome/font-awesome.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
-    @* @{
-        var bodyClass = (ViewData["BodyClass"] as string) ?? string.Empty;
-        var useTemplate = bodyClass.Contains("login-page") || bodyClass.Contains("register-page");
-    }
-    @if (useTemplate)
-    {
-        @await Html.PartialAsync("_IdentityThemeHeadImports")
-    } *@
+
+    @await RenderSectionAsync("Styles", required: false)
 </head>
-@* <body class="@(ViewData["BodyClass"] ?? string.Empty)"> *@
     <body>
-    @* step-5: completed - _Layout.cshtml uses _LoginPartial which was updated *@
+   
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow ">
             <div class="container-fluid topbar">
                 <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon text-light"></span>
+                    <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><div class="logo">GOLPA <span>MOTOR</span></div></a>
                      <input class="search" placeholder="جستوجو برای محصول...">
-                    <form asp-controller="Home" asp-action="CardRegisteration" method="post" class="form-horizontal">
+                    <form asp-controller="WarrantyCard" asp-action="Index" method="post" class="form-horizontal">
                         <button class="form-control bg-transparent cardRegister" type="submit">ثبت کارت گارانتی</button>
                      </form>
                     <partial name="_LoginPartial" />
@@ -38,7 +32,7 @@
         </nav>
     </header>
     <div class="container-fluid">
-        <main role="main" class="pb-1">
+        <main role="main" class="">
             @RenderBody()
         </main>
     </div>
@@ -55,6 +49,8 @@
     <!-- Site scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
         (function () {
@@ -66,49 +62,6 @@
         })();
     </script>
 
-    @* @{
-        var bodyClass = (ViewData["BodyClass"] as string) ?? string.Empty;
-        var useTemplate = bodyClass.Contains("login-page") || bodyClass.Contains("register-page");
-    }
-    @if (useTemplate)
-    {
-        @await Html.PartialAsync("_IdentityThemeScripts")
-    } *@
-    <script>
-        (function () {
-            // Move any EmailConfirmation token cookie into sessionStorage and then delete the cookie
-            try {
-                function getCookie(name) {
-                    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-                    return m ? decodeURIComponent(m[1]) : null;
-                }
-                function deleteCookie(name) {
-                    document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-                }
-
-                var tokenPrefix = 'EmailConfirmationToken_';
-                var cookies = document.cookie ? document.cookie.split(';').map(function(c){ return c.trim(); }) : [];
-                for (var i = 0; i < cookies.length; i++) {
-                    var parts = cookies[i].split('=');
-                    var name = parts[0];
-                    var value = parts.slice(1).join('=');
-                    if (name.indexOf(tokenPrefix) === 0) {
-                        // store token and user id in sessionStorage for client-side use
-                        sessionStorage.setItem('emailConfirmationToken', decodeURIComponent(value));
-                        var uid = getCookie('EmailConfirmationUserId');
-                        if (uid) sessionStorage.setItem('emailConfirmationUserId', uid);
-
-                        // remove cookies
-                        deleteCookie(name);
-                        deleteCookie('EmailConfirmationUserId');
-                        break;
-                    }
-                }
-            } catch (e) {
-                // ignore
-            }
-        })();
-    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

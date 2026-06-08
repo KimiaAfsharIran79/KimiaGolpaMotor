@@ -1,9 +1,9 @@
-@* Admin sidebar partial *@
+
 <aside class="main-sidebar">
   <section class="sidebar">
     <div class="user-panel">
       <div class="pull-right image">
-        <img src="~/topkala-admin_c1l4/topkala-admin/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+          <img src="~/images/chatgpt image jun 4, 2026, 11_18_56 am.png" class="img-circle" alt="User Image" />
       </div>
       <div class="pull-right info">
         <p>@User.Identity?.Name</p>
@@ -20,18 +20,13 @@
       </div>
     </form>
 
-    @* @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
-    {
-        <div class="sidebar-section">
-            @await Component.InvokeAsync("UserList")
-        </div>
-    } *@
-
     <ul class="sidebar-menu" data-widget="tree">
       <li class="header">منو</li>
-            <li class="header">@await Html.PartialAsync("_ManageNav")</li>
-      <li class="active"><a asp-area="" asp-controller="Home" asp-action="Index"><i class="fa fa-dashboard"></i> <span>داشبورد</span></a></li>
-      <li><a asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa fa-link"></i> <span>حریم خصوصی</span></a></li>
+      @* <li>@await Html.PartialAsync("_ManageNav")</li> *@
+            <li class="active"><a asp-area="" asp-controller="User" asp-action="Index"><i class="fa fa-user-o" aria-hidden="true"></i> <span>مدیریت کاربران</span></a></li>
+            <li ><a asp-area="" asp-controller="Product" asp-action="Index"><i class="fa fa-dashboard"></i> <span>مدیریت محصولات</span></a></li>
+            <li ><a asp-area="" asp-controller="WarrantyCard" asp-action="Index"><i class="fa fa-dashboard"></i> <span>مدیریت کارت گارانتی</span></a></li>
+
     </ul>
   </section>
 </aside>

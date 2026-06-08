@@ -20,10 +20,10 @@ namespace DataAccess.Repositories
         }
 
 
-        public async Task<List<UserListItems>> GetAllUsers()
+        public async Task<List<UserList>> GetAllUsers()
     {
         return await _userManager.Users
-            .Select(u => new UserListItems
+            .Select(u => new UserList
             {
                 FirstName = u.FirstName,
                 LastName = u.LastName,

@@ -1,14 +1,4 @@
-/*!
- *   AdminLTE v2.4.0
- *   Author: Almsaeed Studio
- *	 Website: Almsaeed Studio <https://adminlte.io>
- *   License: Open source - MIT
- *           Please visit http://opensource.org/licenses/MIT for more information
- */
-/*
- * Core: General Layout Style
- * -------------------------
- */
+
 html,
 body {
   height: 100%;
@@ -103,13 +93,15 @@ body {
   position: fixed;
 }
 .fixed .main-header {
-  top: 0;
-  left: 0;
-  right: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+
 }
+
 .fixed .content-wrapper,
 .fixed .left-side {
-  padding-top: 50px;
+    padding-top: 50px;
 }
 @media (max-width: 767px) {
   .fixed .content-wrapper,

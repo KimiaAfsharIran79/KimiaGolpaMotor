@@ -3,12 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using DataAccess.Services;
 using Microsoft.EntityFrameworkCore;
 using DataAccess.Repositories;
-using GolpaMotor.Middleware;
 using Microsoft.Extensions.FileProviders;
 using System.IO;
-using GolpaMotor.Services;
-using GolpaMotor.HostedServices;
-
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -28,17 +24,13 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 
 .AddDefaultTokenProviders();
 
-builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, GolpaMotor.Services.EmailSender>();
-
 builder.Services.AddRazorPages();
 
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ICardRegistrationRepository, CardRegistrationRepository>();
 
-builder.Services.AddScoped<IDatabaseSeeder, DatabaseSeeder>();
-
-builder.Services.AddHostedService<DatabaseSeederHostedService>();
 
 var app = builder.Build();
 if (app.Environment.IsDevelopment())

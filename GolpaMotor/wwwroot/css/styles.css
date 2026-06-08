@@ -18,69 +18,73 @@ time, mark, audio, video {
     font: inherit;
     vertical-align: baseline;
 }
+
 @font-face {
     font-family: 'FontAwesome';
-    src: url('/fonts/fontawesome-webfont.woff2') format('woff2'),
-        url('/fonts/fontawesome-webfont.woff') format('woff');
-}
-@font-face {
-  font-family: 'VazirFD';
-  src: url('/fonts/Vazir-FD-WOL.woff2') format('woff2'),
-       url('/fonts/Vazir-FD-WOL.woff') format('woff'),
-       url('/fonts/Vazir-FD-WOL.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+    src: url('/fonts/fontawesome-webfont.woff2') format('woff2'), url('/fonts/fontawesome-webfont.woff') format('woff');
 }
 
 @font-face {
-  font-family: 'VazirFD';
-  src: url('/fonts/Vazir-Bold-FD-WOL.woff2') format('woff2'),
-       url('/fonts/Vazir-Bold-FD-WOL.woff') format('woff'),
-       url('/fonts/Vazir-Bold-FD-WOL.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+    font-family: 'VazirFD';
+    src: url('/fonts/Vazir-FD-WOL.woff2') format('woff2'), url('/fonts/Vazir-FD-WOL.woff') format('woff'), url('/fonts/Vazir-FD-WOL.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
 
-:root{
---navy:#04264e;
---orange:#eb792d;
---accent:#dc6532;
---white:#fff;
---dark:#212121;
+@font-face {
+    font-family: 'VazirFD';
+    src: url('/fonts/Vazir-Bold-FD-WOL.woff2') format('woff2'), url('/fonts/Vazir-Bold-FD-WOL.woff') format('woff'), url('/fonts/Vazir-Bold-FD-WOL.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
+
+:root {
+    --navy: #04264e;
+    --orange: #eb792d;
+    --accent: #dc6532;
+    --white: #fff;
+    --dark: #212121;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: 'VazirFD'
 }
-body {
 
+body {
     background: #04264e;
     color: var(--dark);
     font-family: 'VazirFD', 'iranssance', 'Segoe UI', Tahoma, sans-serif;
     font-weight: 400;
     direction: rtl;
 }
+
 .topbar {
     background: var(--navy);
     color: #fff;
     padding: 18px 40px;
     display: flex;
+    flex-direction:row;
     align-items: center;
     gap: 10px;
     justify-content: space-between;
 }
 
 .logo {
-    flex-basis:30%;
+    flex-basis: 30%;
     font-size: 32px;
     font-weight: 700;
     color: #fff;
 }
-.logo span{color:var(--orange)}
+
+    .logo span {
+        color: var(--orange)
+    }
+
 .search {
     flex-basis: 50%;
     padding: 14px;
@@ -91,10 +95,14 @@ body {
     margin-right: 20px;
     width: 100%;
 }
+
 .cardRegister {
     font-weight: 600;
+    border:none;
+    outline:none;
     color: var(--orange);
 }
+
 .nav {
     display: flex;
     gap: 24px;
@@ -102,9 +110,24 @@ body {
     color: #fff;
     padding: 16px 40px
 }
-.hero{background:linear-gradient(90deg,#021b38,#04264e);color:#fff;display:flex;align-items:flex-start;padding:60px 40px}
-.hero img{width:60%;border-radius:5px}
-.hero-text{width:45%}
+
+.hero {
+    background: linear-gradient(90deg,#021b38,#04264e);
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    padding: 60px 40px
+}
+
+    .hero img {
+        width: 60%;
+        border-radius: 5px
+    }
+
+.hero-text {
+    width: 45%
+}
+
 .hero h1 {
     color: #fff;
     font-size: 38px;
@@ -112,7 +135,11 @@ body {
     line-height: 80px;
     margin-bottom: 20px;
 }
-.hero h1 span{color:var(--orange)}
+
+    .hero h1 span {
+        color: var(--orange)
+    }
+
 .hero button {
     margin-top: 20px;
     background: var(--orange);
@@ -122,40 +149,61 @@ body {
     border-radius: 12px;
     font-weight: 600;
 }
+
 .categories, .trust {
     display: flex;
-    flex-direction:row;
-    justify-content:space-around;
-/*    display:grid;
+    flex-direction: row;
+    justify-content: space-around;
+    /*    display:grid;
     grid-template-columns: repeat(5,1fr);*/
     gap: 20px;
     padding: 40px;
     text-align: center
 }
-.card,.product,.trust div{background:#fff;padding:30px;border-radius:10px;text-align:center}
-.products{padding:20px 40px}
-.products h2{margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-footer{background:var(--navy);color:#fff;padding:40px;text-align:center}
-@media(max-width:900px){
-.hero{flex-direction:column}.hero-text,.hero img{width:100%}
-.categories,.grid,.trust{grid-template-columns:1fr 1fr}
+
+    .card, .product, .trust div {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center
+    }
+
+.products {
+    padding: 20px 40px
 }
 
-------------------
+    .products h2 {
+        margin-bottom: 20px
+    }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 20px
 }
 
-body {
-    background: #edf1f5;
-    font-family: 'Vazirmatn',sans-serif;
-    direction: rtl;
+footer {
+    background: var(--navy);
+    color: #fff;
+    padding: 40px;
+    text-align: center
 }
 
+@media(max-width:900px) {
+    .hero {
+        flex-direction: column
+    }
+
+        .hero-text, .hero img {
+            width: 100%
+        }
+
+    .categories, .grid, .trust {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+-----------------
 .page {
     display: flex;
     justify-content: center;
@@ -225,7 +273,9 @@ label, .top-label, .role-title {
     display: block;
     margin-bottom: 8px
 }
-
+.sidebar-menu {
+    background-color: var(--navy)!important;
+}
 /*span {
     color: #e53935
 }*/
@@ -335,3 +385,141 @@ label, .top-label, .role-title {
     margin-top: 12px
 }
 
+
+-------------------------------------------
+/*LoginForm*/
+
+.login-wrapper {
+    width: 100%;
+    max-width: 700px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+    .login-wrapper h1 {
+        font-size: 60px;
+        font-weight: bold;
+        color: #3f434a;
+        margin-bottom: 30px;
+    }
+
+.login-box {
+    width: 450px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 35px 25px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+    .input-group input {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #d0d0d0;
+        padding: 0 45px 0 15px;
+        font-size: 15px;
+        text-align: right;
+    }
+
+.icon {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    color: #777;
+}
+
+.remember-row {
+    text-align: right;
+    margin: 25px 0;
+    color: #555;
+    font-size: 16px;
+}
+
+    .remember-row input {
+        margin-right: 10px;
+        width: 18px;
+        height: 18px;
+    }
+
+.btn-login {
+    width: 100%;
+    height: 42px;
+    border: none;
+    background: #3f93c5;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-bottom:8px;
+}
+.btn-Register {
+    width: 100%;
+    height: 42px;
+    border: none;
+    background: #0dd330;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+    .btn-login:hover {
+        background: #2f84b6;
+    }
+
+.separator {
+    margin: 18px 0;
+    color: #666;
+    font-size: 18px;
+}
+
+.btn-facebook,
+.btn-google {
+    width: 100%;
+    height: 40px;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.btn-facebook {
+    background: #3f5fa3;
+}
+
+.btn-google {
+    background: #df4a32;
+}
+
+    .btn-facebook i,
+    .btn-google i {
+        position: absolute;
+        left: 15px;
+        top: 10px;
+        font-size: 24px;
+    }
+
+.links {
+    margin-top: 20px;
+}
+
+    .links a {
+        display: block;
+        text-decoration: none;
+        color: #1f7cd8;
+        font-size: 16px;
+        margin-top: 6px;
+    }
+
+        .links a:hover {
+            text-decoration: underline;
+        }

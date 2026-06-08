@@ -59,8 +59,6 @@
 
 @section Scripts
 {
-    <partial name="_ValidationScriptsPartial" />
-
     <script>
         const get_cities = "GetCitiesByProvince";
 
@@ -71,8 +69,7 @@
             $("#citySelect").empty();
             $("#citySelect").append('<option value="">شهر</option>');
 
-            if (!provinceId)
-                return;
+            if (!provinceId)return;
 
             $.get("/Account/GetCitiesByProvince",
                 { provinceId: provinceId },
@@ -100,31 +97,3 @@
 
     </script>
 }
-
-
-@* @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        (function(){
-            const provinceSelect = document.getElementById('provinceSelect');
-            const citySelect = document.getElementById('citySelect');
-            provinceSelect?.addEventListener('change', function(){
-                const pid = this.value;
-                citySelect.innerHTML = '<option value="">Loading...</option>';
-                fetch('/Account/Cities?provinceId=' + pid)
-                    .then(r => r.json())
-                    .then(data => {
-                        citySelect.innerHTML = '<option value="">Select city</option>';
-                        data.forEach(c => {
-                            const opt = document.createElement('option');
-                            opt.value = c.id; opt.text = c.name;
-                            citySelect.appendChild(opt);
-                        });
-                    })
-                    .catch(() => {
-                        citySelect.innerHTML = '<option value="">Error</option>';
-                    });
-            });
-        })();
-    </script>
-} *@

@@ -1,0 +1,184 @@
+﻿@model GolpaMotor.Models.ViewModels.WarrantyCard.RegisterationCardViewModel
+
+<div class="page">
+    <div class="card">
+
+        <div class="logo-wrap">
+            <div class="logo-mark">G</div>
+            <div class="logo-text">
+                <div class="brand">GOLPA</div>
+                <div class="sub">MOTOR</div>
+            </div>
+        </div>
+
+        <h1>ثبت گارانتی گلپا موتور</h1>
+
+        <form asp-controller="CardRegistration"
+              asp-action="Register"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- شماره سریال -->
+            <div class="box">
+                <label>شماره سریال <span>*</span></label>
+
+                <div class="input">
+                    <input asp-for="SerialNumber"
+                           placeholder="شماره سریال را وارد کنید" />
+                </div>
+
+                <span asp-validation-for="SerialNumber"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- کد گارانتی -->
+            <div class="box">
+                <label>کد گارانتی <span>*</span></label>
+
+                <div class="input">
+                    <input asp-for="ScratchedCode"
+                           placeholder="کد گارانتی را وارد کنید" />
+
+                    <i>🔒</i>
+                </div>
+
+                <span asp-validation-for="ScratchedCode"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- موبایل -->
+            <label class="top-label">
+                شماره موبایل <span>*</span>
+            </label>
+
+            <div class="input">
+                <input asp-for="CustomerPhoneNumber"
+                       placeholder="09120000000" />
+
+                <i>📱</i>
+            </div>
+
+            <span asp-validation-for="CustomerPhoneNumber"
+                  class="text-danger"></span>
+
+            <!-- نقش مشتری -->
+            <div class="role-section">
+
+                <div class="role-title">
+                    نقش شما
+                </div>
+
+                <div class="roles">
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="1" />
+                        مصرف‌کننده
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="2" />
+                        مکانیک
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="3" />
+                        لوازم فروش
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="4" />
+                        جلوبندی ساز
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="5" />
+                        تراشکار
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="6" />
+                        باتری ساز
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="CustomerTypeIds"
+                               value="7" />
+                        سایر
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- نام -->
+            <div class="names">
+
+                <div>
+                    <label>نام</label>
+
+                    <div class="input">
+                        <input asp-for="FirstName"
+                               placeholder="نام را وارد کنید" />
+
+                        <i class="fa fa-user-o"></i>
+                    </div>
+
+                    <span asp-validation-for="FirstName"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- نام خانوادگی -->
+                <div>
+                    <label>نام خانوادگی</label>
+
+                    <div class="input">
+                        <input asp-for="LastName"
+                               placeholder="نام خانوادگی را وارد کنید" />
+
+                        <i class="fa fa-user-circle"></i>
+                    </div>
+
+                    <span asp-validation-for="LastName"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="submit">
+                ثبت و فعال سازی گارانتی
+            </button>
+
+        </form>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success mt-3">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="footer">
+            اطلاعات شما نزد گلپا موتور محفوظ است.
+        </div>
+
+    </div>
+</div>
+
+

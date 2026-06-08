@@ -4,7 +4,6 @@
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
     var currentSection = string.Empty;
-    // prefer explicit route/query 'section', fall back to action name
     if (ViewContext.RouteData.Values.ContainsKey("section"))
     {
         currentSection = ViewContext.RouteData.Values["section"]?.ToString() ?? string.Empty;

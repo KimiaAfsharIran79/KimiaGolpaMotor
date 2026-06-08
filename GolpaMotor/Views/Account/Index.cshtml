@@ -2,10 +2,11 @@
 @model IEnumerable<GolpaMotor.Models.ViewModels.UserManagement.UserListItems>
 
 
+@if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+{
+
+}
 <div class="container">
     @await Component.InvokeAsync("UserList",Model)
 </div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
