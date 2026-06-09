@@ -9,8 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Framework.Repositories;
 using Framework.Services;
-//using Shopping.ViewModel.FileManagement;
-//using Shopping.ViewModel.Security;
+
 using System.Linq;
 using System.Security.Claims;
 using System.Web;
