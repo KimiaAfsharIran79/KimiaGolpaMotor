@@ -2,7 +2,7 @@
 
 namespace GolpaMotor.Controllers
 {
-    public class UserController : Controller
+    public class UserManagementController : Controller
     {
         public IActionResult Index()
         {

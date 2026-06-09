@@ -1,0 +1,89 @@
+﻿@model DomainModel.ViewModels.FileManagement.FileManagementSearchModel;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    SelectList FileTypes = (SelectList)ViewBag.FileTypes;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show success-message" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show error-message" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (Context.Request.Query["ProductID"].Count > 0)
+{
+    <div class="text-center action-section">
+        @Html.ActionLink("ثبت جدید", "Add", "FileManagement", new { ProductID = Model.ProductID }, new { @class = "btn btn-success btn-add" })
+    </div>
+
+    @if (ViewBag.ProductName != null)
+    {
+        <h3 class="page-title text-black fw-bold">
+            <strong>نام محصول:</strong> @ViewBag.ProductName
+        </h3>
+    }
+}
+
+
+<h4 class="page-title">صفحه اصلی</h4>
+
+<form id="searchForm" method="get" class="search-form">
+    <table class="table table-bordered table-hover table-striped text-center search-table">
+        <input type="hidden" asp-for="ProductID" class="form-control" />
+        <thead>
+            <tr class="table-header">
+                <th colspan="2">جستجوی فایل</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>نوع فایل</td>
+                <td>
+                    <select asp-items="@FileTypes" asp-for="FileTypeID" class="form-control drpItem">
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>نام محصول</td>
+                <td>
+                    <input asp-for="ProductName" class="form-control inputSearch" placeholder="نام محصول را وارد کنید" />
+                </td>
+            </tr>
+
+            <tr>
+                <td>پیش فرض/غیرپیش فرض</td>
+                <td>
+                    <select asp-for="IsDefault" class="form-control drpItem">
+                        <option value="">همه</option>
+                        <option value="true">بله</option>
+                        <option value="false">خیر</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button id="btnSearch" type="button" data-action="FileManagementListAction" data-controller="FileManagement" data-form-id="searchForm"
+                            class="btn btn-primary btnStyle">
+                        جستجو
+                    </button>
+                    @* <input type="submit" value="جستجو" class="btn btn-primary btnStyle" /> *@
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+<div id="dvList" class="data-list">
+    @await Component.InvokeAsync("FileManagementList", Model)
+</div>

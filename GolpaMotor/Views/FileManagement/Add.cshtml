@@ -1,0 +1,102 @@
+﻿@model GolpaMotor.Models.ViewModels.FileManagement.FileManagementAddEditViewModel
+@{
+    SelectList FileTypes = (SelectList)ViewBag.FileTypes;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles
+{
+    <script>
+        function toggleThumbnailFile() {
+            var fileType = document.getElementById("FileTypeID").value;
+
+            if (fileType == "1") {
+                document.getElementById("ThumbnailFileDiv").style.display = "block";
+            } else {
+                document.getElementById("ThumbnailFileDiv").style.display = "none";
+            }
+        }
+    </script>
+}
+<h4 class="page-title my-4">افزودن فایل جدید</h4>
+    
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show success-message" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+    
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show error-message" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+    
+<div style="direction:rtl" class="row justify-content-center">
+    <div class="col-md-6">
+        <form id="frmAddFile" asp-action="Add" asp-controller="FileManagement" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div style="display:none" class="form-group">
+                <label asp-for="FileID" class="control-label "></label>
+                <input type="hidden" asp-for="FileID" class="form-control" />
+                <span asp-validation-for="FileID" class="text-danger"></span>
+            </div>
+            <div style="display:none" class="form-group">
+                <label asp-for="UploadingUserID" class="control-label "></label>
+                <input type="hidden" asp-for="UploadingUserID" class="form-control" />
+                <span asp-validation-for="UploadingUserID" class="text-danger"></span>
+            </div>
+            <div style="display:none" class="form-group mt-2">
+                <label asp-for="ProductID" class="control-label "></label>
+                <input type="hidden" asp-for="ProductID" class="form-control" />
+                <span asp-validation-for="ProductID" class="text-danger mt-2"></span>
+            </div>
+            @*    <div class="form-group mt-2">
+                <label class="control-label">نوع فایل</label>
+                <select asp-for="FileTypeID" asp-items="@FileTypes" class="form-control"></select>
+            </div> *@
+            <div class="form-group mt-2">
+                <label class="control-label">نوع فایل</label>
+                <select asp-for="FileTypeID" asp-items="@FileTypes" class="form-control" id="FileTypeID" onchange="toggleThumbnailFile()">
+                    <!-- لیست انواع فایل -->
+                </select>
+            </div>
+            <label class="custom-label">ابعاد عکس بزرگ برای تصاویر بلاگ(واحد پیکسل): 255*414</label>
+            <label class="custom-label">ابعاد عکس بزرگ برای تصاویر محصول(واحد پیکسل): 800*800</label>
+            <label class="custom-label">ابعاد عکس کوچک برای تصاویر(واحد پیکسل): 100*100</label>
+            <label class="custom-label">برای هر محصول حداقل 4 عکس آپلود شود تا تک بهم نریزد</label>
+            <div class="form-group mt-2">
+                <label asp-for="Alt" class="control-label "></label>
+                <input asp-for="Alt" class="form-control" />
+                <span asp-validation-for="Alt" class="text-danger mt-2"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label asp-for="SortOrder" class="control-label "></label>
+                <input type="text" asp-for="SortOrder" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger mt-2"></span>
+            </div>
+            <div class="form-check form-switch my-2">
+            <label asp-for="IsDefault" class="control-label">پیش فرض/غیرپیش فرض</label>
+                <input asp-for="IsDefault" class="form-check-input" type="checkbox" />
+            </div>
+            <!-- ورودی برای ThumbnailFile فقط زمانی که FileTypeID برابر با 1 باشد -->
+            <div class="form-group mt-2" id="ThumbnailFileDiv" style="display:none;">
+                <span class="control-label">عکس در ورژن کوچک</span>
+                <input type="file" name="ThumbnailFile" id="ThumbnailFile" class="form-control" />
+            </div>
+            <div class="form-group mt-2">
+                <span class="control-label">فایل</span>
+                <input type="file" name="UploadedFile" id="UploadedFile" class="form-control" />
+            </div>
+            <div class="button-container mt-4">
+                <button type="submit" class="btn btn-success btnStyle">ثبت کردن</button>
+                <a class="btn btn-secondary btnStyle" asp-action="Index">برگشت</a>
+            </div>
+        </form>
+    </div>
+</div>

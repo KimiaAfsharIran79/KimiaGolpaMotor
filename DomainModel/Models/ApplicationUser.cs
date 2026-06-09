@@ -13,9 +13,9 @@ namespace DomainModel.Models
 
         public string? LastName { get; set; }
 
-        public int ProvinceID { get; set; }
+        public int? ProvinceID { get; set; }
 
-        public int CityID { get; set; }
+        public int? CityID { get; set; }
 
         public bool IsActive { get; set; }
 

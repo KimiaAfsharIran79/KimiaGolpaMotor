@@ -24,5 +24,8 @@ namespace DomainModel.Models
 
         public virtual ICollection<WarrantyCard> WarrantyCards { get; set; }
             = new HashSet<WarrantyCard>();
+        public virtual ICollection<FileManagement> FileManagements { get; set; }
+            = new HashSet<FileManagement>();
+
     }
 }

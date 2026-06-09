@@ -1,5 +1,6 @@
 using DataAccess.Services;
 using DomainModel.Models;
+using DomainModel.ViewModels;
 using GolpaMotor.Models.ViewModels.UserManagement;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -47,7 +48,7 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpGet]
-    [AllowAnonymous]
+
     public async Task<JsonResult> GetCitiesByProvince(int provinceId)
     {
         var cities = await _userRepository.GetCitiesByProvinceId(provinceId);
@@ -59,16 +60,17 @@ namespace GolpaMotor.Controllers
 
         return Json(new { success = true, data = cities });
     }
-    [AllowAnonymous]
+
     [HttpGet("Admin")]
     public async Task<IActionResult> Index()
     {
-        IEnumerable<DomainModel.ViewModels.UserList> DbUsers = await _userRepository.GetAllUsers();
-        IEnumerable<UserListItems> userListViewModel = new List<UserListItems>();
+        IEnumerable<UserListItems> DbUsers = await _userRepository.GetAllUsers();
+        IEnumerable<UserListItemsViewModel> userListViewModel = new List<UserListItemsViewModel>();
         if (DbUsers.Any())
         {
-            userListViewModel = DbUsers.Select(u => new UserListItems
+            userListViewModel = DbUsers.Select(u => new UserListItemsViewModel
             {
+                UserId = u.UserId,
                 FirstName = u.FirstName,
                 LastName = u.LastName,
                 RegisterDate = u.RegisterDate,
@@ -84,7 +86,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpGet]
-    [AllowAnonymous]
     public IActionResult Login(string returnUrl = null)
     {
         var vm = new LoginViewModel { ReturnUrl = returnUrl };
@@ -92,7 +93,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpPost]
-    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
@@ -114,7 +114,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<IActionResult> Register(string returnUrl = null)
     {
         var vm = new RegisterViewModel {
@@ -126,7 +125,6 @@ namespace GolpaMotor.Controllers
         return View(vm);
     }
     [HttpPost]
-    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
@@ -291,7 +289,6 @@ namespace GolpaMotor.Controllers
 
 
     [HttpPost]
-    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public IActionResult ExternalLogin(string provider, string returnUrl = null)
     {
@@ -301,7 +298,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<IActionResult> ExternalLoginCallback(string returnUrl = null, string remoteError = null)
     {
         if (remoteError != null)
@@ -326,7 +322,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpPost]
-    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ExternalLoginConfirmation(ExternalLoginViewModel model)
     {
@@ -354,7 +349,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpGet]
-    [AllowAnonymous]
     public IActionResult LoginWith2fa(string returnUrl = null)
     {
         var vm = new LoginWith2faViewModel { ReturnUrl = returnUrl };
@@ -362,7 +356,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpPost]
-    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> LoginWith2fa(LoginWith2faViewModel model)
     {
@@ -380,7 +373,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpGet]
-    [AllowAnonymous]
     public IActionResult LoginWithRecoveryCode(string returnUrl = null)
     {
         var vm = new LoginWithRecoveryCodeViewModel { ReturnUrl = returnUrl };
@@ -388,7 +380,6 @@ namespace GolpaMotor.Controllers
     }
 
     [HttpPost]
-    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> LoginWithRecoveryCode(LoginWithRecoveryCodeViewModel model)
     {

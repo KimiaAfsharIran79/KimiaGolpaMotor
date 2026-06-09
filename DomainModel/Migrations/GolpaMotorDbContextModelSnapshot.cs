@@ -34,7 +34,7 @@ namespace DomainModel.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("CityID")
+                    b.Property<int?>("CityID")
                         .HasColumnType("int");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -93,7 +93,7 @@ namespace DomainModel.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<int>("ProvinceID")
+                    b.Property<int?>("ProvinceID")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("RegisterDate")
@@ -260,6 +260,89 @@ namespace DomainModel.Migrations
                     b.ToTable("CustomerTypes");
                 });
 
+            modelBuilder.Entity("DomainModel.Models.FileManagement", b =>
+                {
+                    b.Property<int>("FileID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FileID"));
+
+                    b.Property<string>("Alt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("FileTypeID")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<long?>("ProductID")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ThumbnailFile")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("UploadDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<string>("UploadingUserID")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("FileID")
+                        .HasName("PK__FileMana__6F0F989F5B531644");
+
+                    b.HasIndex("FileTypeID");
+
+                    b.HasIndex("ProductID");
+
+                    b.ToTable("FileManagement", (string)null);
+                });
+
+            modelBuilder.Entity("DomainModel.Models.FileType", b =>
+                {
+                    b.Property<int>("FileTypeID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FileTypeID"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("FileTypeExtensions")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("FileTypeName")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("FileTypeID")
+                        .HasName("PK__FileType__0896767EC643F8A8");
+
+                    b.ToTable("FileType", (string)null);
+                });
+
             modelBuilder.Entity("DomainModel.Models.PaymentTransaction", b =>
                 {
                     b.Property<long>("PaymentTransactionID")
@@ -357,10 +440,10 @@ namespace DomainModel.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("RewardDeliveryStatusID")
+                    b.Property<int?>("RewardDeliveryStatusID")
                         .HasColumnType("int");
 
-                    b.Property<int>("RewardRequestID")
+                    b.Property<int?>("RewardRequestID")
                         .HasColumnType("int");
 
                     b.Property<string>("UserID")
@@ -724,14 +807,12 @@ namespace DomainModel.Migrations
                     b.HasOne("DomainModel.Models.City", "City")
                         .WithMany("Users")
                         .HasForeignKey("CityID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("DomainModel.Models.Province", "Province")
                         .WithMany("Users")
                         .HasForeignKey("ProvinceID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("City");
 
@@ -768,6 +849,24 @@ namespace DomainModel.Migrations
                     b.Navigation("Province");
                 });
 
+            modelBuilder.Entity("DomainModel.Models.FileManagement", b =>
+                {
+                    b.HasOne("DomainModel.Models.FileType", "FileType")
+                        .WithMany("FileManagements")
+                        .HasForeignKey("FileTypeID")
+                        .IsRequired()
+                        .HasConstraintName("FK_FileManagement_FileType");
+
+                    b.HasOne("DomainModel.Models.Product", "Product")
+                        .WithMany("FileManagements")
+                        .HasForeignKey("ProductID")
+                        .HasConstraintName("FK_FileManagement_Product");
+
+                    b.Navigation("FileType");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("DomainModel.Models.PaymentTransaction", b =>
                 {
                     b.HasOne("DomainModel.Models.TransactionType", "TransactionType")
@@ -787,15 +886,11 @@ namespace DomainModel.Migrations
 
                     b.HasOne("DomainModel.Models.RewardDeliveryStatus", "RewardDeliveryStatus")
                         .WithMany("PointTransactions")
-                        .HasForeignKey("RewardDeliveryStatusID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("RewardDeliveryStatusID");
 
                     b.HasOne("DomainModel.Models.RewardRequest", "RewardRequest")
                         .WithMany("PointTransactions")
-                        .HasForeignKey("RewardRequestID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("RewardRequestID");
 
                     b.Navigation("PaymentTransaction");
 
@@ -923,6 +1018,11 @@ namespace DomainModel.Migrations
                     b.Navigation("UserCustomerTypes");
                 });
 
+            modelBuilder.Entity("DomainModel.Models.FileType", b =>
+                {
+                    b.Navigation("FileManagements");
+                });
+
             modelBuilder.Entity("DomainModel.Models.PaymentTransaction", b =>
                 {
                     b.Navigation("PointTransactions");
@@ -930,6 +1030,8 @@ namespace DomainModel.Migrations
 
             modelBuilder.Entity("DomainModel.Models.Product", b =>
                 {
+                    b.Navigation("FileManagements");
+
                     b.Navigation("WarrantyCards");
                 });
 

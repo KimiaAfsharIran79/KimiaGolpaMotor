@@ -20,11 +20,11 @@ namespace DomainModel.Models
 
         public string? Description { get; set; }
 
-        public int RewardDeliveryStatusID { get; set; }
+        public int? RewardDeliveryStatusID { get; set; }
 
         public string? ReferencePostNumber { get; set; }
 
-        public int RewardRequestID { get; set; }
+        public int? RewardRequestID { get; set; }
 
         public long? PaymentTransactionID { get; set; }
 

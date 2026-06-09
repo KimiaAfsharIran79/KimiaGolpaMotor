@@ -10,7 +10,7 @@ namespace DataAccess.Services
     {
         Task<List<Province>> GetProvinces();
         Task<List<City>> GetCitiesByProvinceId(int provinceId);
-        Task<List<UserList>> GetAllUsers();
+        Task<List<UserListItems>> GetAllUsers();
       
     }
 }

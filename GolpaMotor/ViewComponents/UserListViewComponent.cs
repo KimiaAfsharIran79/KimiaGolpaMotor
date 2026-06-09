@@ -7,9 +7,9 @@ namespace GolpaMotor.ViewComponents
 {
     public class UserListViewComponent : ViewComponent
     {
-        public Task<IViewComponentResult> InvokeAsync(IEnumerable<UserListItems>? users)
+        public Task<IViewComponentResult> InvokeAsync(IEnumerable<UserListItemsViewModel>? users)
         {
-            var model = users ?? new List<UserListItems>();
+            var model = users ?? new List<UserListItemsViewModel>();
             return Task.FromResult(View(model) as IViewComponentResult);
         }
     }

@@ -1,0 +1,143 @@
+﻿@model DomainModel.ViewModels.FileManagement.FileManagementListComplex
+
+<div class="table-container table-responsive">
+    <table class="table table-bordered table-hover table-striped text-center align-middle table-sm">
+        <thead class="table-header">
+            <tr>
+                <th>نوع فایل</th>
+                <th>نام محصول</th>
+                <th>پیش فرض /غیرپیش فرض</th>
+                <th>آدرس فایل</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.FileManagementList.Any())
+            {
+                @foreach (var item in Model.FileManagementList)
+                {
+                    <tr>
+                        <td>@item.FileTypeName</td>
+                        <td>@item.ProductName</td>
+                        <td>@(item.IsDefault? "بله" : "خیر")</td>
+                        <td>
+                            @if (item.FileTypeID == 1) // تصویر
+                            {
+                                <div style="display:flex;flex-direction:column">
+                                    <div style="display:flex;flex-direction:column">
+                                        <p style="my-2">تصویر بزرگ</p>
+                                        <img src='@Url.Content(item.FilePath ?? "~/pics/noimage.jpg")' class="table-image" />
+                                    </div>
+
+                                    <div style="display:flex;flex-direction:column">
+                                        <p style="my-2">تصویر کوچک</p>
+                                        <img src='@Url.Content(item.ThumbnailPath ?? "~/pics/noimage.jpg")' class="table-image" />
+                                    </div>
+                                </div>
+                            }
+
+                            else if (item.FileTypeID == 2) // صوت
+                            {
+                                @if (string.IsNullOrEmpty(item.FilePath) || item.FilePath.Contains("nofile"))
+                                {
+                                    <img src="@Url.Content("~/pics/nofile.png")" alt="فایلی موجود نیست" class="table-image" />
+                                }
+                                else
+                                {
+                                    <audio class="table-image" controls>
+                                        <source src='@Url.Content(item.FilePath)' type="audio/mpeg">
+                                        مرورگر شما از تگ صوتی پشتیبانی نمی‌کند.
+                                    </audio>
+                                }
+                            }
+                            else if (item.FileTypeID == 4) // فیلم
+                            {
+                                @if (string.IsNullOrEmpty(item.FilePath) || item.FilePath.Contains("nofile"))
+                                {
+                                    <img src="@Url.Content("~/pics/nofile.png")" alt="فایلی موجود نیست" class="table-image" />
+                                }
+                                else
+                                {
+                                    <video class="table-image" width="80" height="60" controls>
+                                        <source src='@Url.Content(item.FilePath)' type="video/mp4">
+                                        مرورگر شما از تگ ویدیویی پشتیبانی نمی‌کند.
+                                    </video>
+                                }
+                            }
+                            else if (item.FileTypeID == 3) // پی دی اف
+                            {
+                                @if (string.IsNullOrEmpty(item.FilePath) || item.FilePath.Contains("nofile"))
+                                {
+                                    <img src="@Url.Content("~/pics/nofile.png")" alt="فایلی موجود نیست" class="table-image" />
+                                }
+                                else
+                                {
+                                    <a class="table-image" href='@Url.Content(item.FilePath)' target="_blank">دانلود پی دی اف</a>
+                                }
+                            }
+                        </td>
+
+
+                        <td>
+                            <div class="dropdown action-buttons">
+                                <button class="btn btn-action btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    مدیریت دکمه‌ها
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <li>
+                                        <form asp-action="Delete" asp-controller="FileManagement" method="post">
+                                            <button value="@item.FileID" name="FileID" class="btn btn-action btn-danger">حذف</button>
+                                        </form>
+                                    </li>
+                                    <li>
+                                        <form asp-action="DeleteFile" asp-controller="FileManagement" method="post">
+                                            <input type="hidden" name="FileID" value="@item.FileID" />
+                                            <button type="submit" class="btn btn-action btn-danger">حذف فایل</button>
+                                        </form>
+                                    </li>
+                                    <li>
+                                        @Html.ActionLink("ویرایش", "Update", new { FileID = item.FileID }, new { @class = "btn btn-action btn-primary" })
+                                    </li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">موردی یافت نشد</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" class="text-center">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination pagination-sm justify-content-center">
+                            @if (Model.sm.PageIndex > 0)
+                            {
+                                <li class="page-item">
+                                    @Html.ActionLink("قبلی", "Index", new { PageIndex = Model.sm.PageIndex - 1 }, new { @class = "page-link" })
+                                </li>
+                            }
+
+                            <li class="page-item active">
+                                <a class="page-link">صفحه @(Model.sm.PageIndex + 1)</a>
+                            </li>
+
+                            @if (Model.sm.PageIndex < Model.sm.PageCount - 1)
+                            {
+                                <li class="page-item">
+                                    @Html.ActionLink("بعدی", "Index", new { PageIndex = Model.sm.PageIndex + 1 }, new { @class = "page-link" })
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                </td>
+            </tr>
+        </tfoot>
+
+    </table>
+</div>

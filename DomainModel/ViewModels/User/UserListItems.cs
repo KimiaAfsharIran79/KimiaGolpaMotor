@@ -7,8 +7,9 @@ using System.Threading.Tasks;
 
 namespace DomainModel.ViewModels
 {
-    public class UserList
+    public class UserListItems
     {
+        public string UserId { get; set; }
         public string? FirstName { get; set; }
 
         public string? LastName { get; set; }

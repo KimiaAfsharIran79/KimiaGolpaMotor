@@ -28,6 +28,8 @@ namespace DomainModel.Models
         public DbSet<TransactionType> TransactionTypes { get; set; }
         public DbSet<UserCustomerType> UserCustomerTypes { get; set; }
         public DbSet<WarrantyCard> WarrantyCards { get; set; }
+        public DbSet<FileManagement> FileManagements { get; set; }
+        public DbSet<FileType> FileTypes { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -59,6 +61,8 @@ namespace DomainModel.Models
             modelBuilder.ApplyConfiguration(new UserCustomerTypeConfiguration());
 
             modelBuilder.ApplyConfiguration(new WarrantyCardConfiguration());
+            modelBuilder.ApplyConfiguration(new FileManagementConfiguration());
+            modelBuilder.ApplyConfiguration(new FileTypeConfiguration());
         }
     }
 }

@@ -1,0 +1,127 @@
+﻿@model DomainModel.ViewModels.FileManagement.FileManagementAddEditModel
+@{
+    SelectList FileTypes = (SelectList)ViewBag.FileTypes;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    var redirectUrl = Context.Request.Headers["Referer"].ToString();
+    TempData["RedirectUrl"] = redirectUrl;
+}
+<h4 class="page-title my-4">به روزرسانی فایل</h4>
+    
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show success-message" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+    
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show error-message" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+    
+<div style="direction:rtl" class="row justify-content-center ">
+    <div class="col-md-6">
+        <form asp-action="Update" asp-controller="FileManagement" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @* فیلد های مخفی *@
+            <input type="hidden" asp-for="FileID" />
+            <input type="hidden" name="PreviousURL" value="@Model.FilePath" />
+            <input type="hidden" name="PreviousThumbnailURL" value="@Model.ThumbnailFile" />
+            <div style="display:none" class="form-group mt-2">
+                <label asp-for="ProductID" class="control-label "></label>
+                <input type="hidden" asp-for="ProductID" class="form-control" />
+                <span asp-validation-for="ProductID" class="text-danger mt-2"></span>
+            </div>
+
+            <div class="form-group mt-2">
+                <label class="control-label">نوع فایل</label>
+                <select asp-for="FileTypeID" asp-items="@FileTypes" class="form-control"></select>
+            </div>
+            <label class="custom-label">ابعاد عکس بزرگ برای تصاویر(واحد پیکسل): 255*414</label>
+            <label class="custom-label">ابعاد عکس بزرگ برای تصاویر محصول(واحد پیکسل): 800*800</label>
+            <label class="custom-label">ابعاد عکس کوچک برای تصاویر(واحد پیکسل): 100*100</label>
+            <label class="custom-label">برای هر محصول حداقل 4 عکس آپلود شود تا تک بهم نریزد</label>
+            <div class="form-group mt-2">
+                <span class="control-label">فایل قدیمی شما:</span>
+                @* نمایش نوع فایل *@
+                @if (!string.IsNullOrEmpty(Model.FilePath))
+                {
+                    switch (Model.FileTypeID)
+                    {
+                        case 2: // صوت
+                            <audio controls>
+                                <source src="@Url.Content(Model.FilePath)" type="audio/mpeg">
+                                مرورگر شما نمی‌تواند فایل صوتی را پخش کند.
+                            </audio>
+                            break;
+                        case 1: // تصویر
+                            <div style="display:flex;flex-direction:column">
+                                <div style="display:flex;flex-direction:column">
+                                    <p style="my-2">عکس بزرگ</p>
+                                    <img src="@Url.Content(Model.FilePath)" width="100" alt="عکس قدیمی شما" />
+                                </div>
+
+                                <div style="display:flex;flex-direction:column">
+                                    <p style="my-2">عکس کوچک</p>
+                                    <img src="@Url.Content(Model.ThumbnailFile)" width="100" alt="عکس قدیمی در ورژن کوچک" />
+                                </div>
+                            </div>
+                            break;
+                        case 3: // PDF
+                            <a href="@Url.Content(Model.FilePath)" target="_blank">مشاهده PDF</a>
+                            break;
+                        case 4: // فیلم
+                            <video width="320" height="240" controls>
+                                <source src="@Url.Content(Model.FilePath)" type="video/mp4">
+                                مرورگر شما نمی‌تواند فایل ویدئویی را پخش کند.
+                            </video>
+                            break;
+                        default:
+                            <span>نوع فایل مشخص نشده است.</span>
+                            break;
+                    }
+                }
+                else
+                {
+                    <p class="text-danger">فایلی برای نمایش وجود ندارد.</p>
+                }
+
+            </div>
+            @* <input type="hidden" name="PreviousURL" value="@Model.FilePath" /> *@
+            <div class="form-group mt-2">
+                <label asp-for="FilePath" class="control-label">اگر تمایل به تغییر فایل دارید:</label>
+                <input type="file" name="UploadedFile" id="UploadedFile" class="form-control" />
+            </div>
+            <div class="form-group mt-2">
+                <label asp-for="ThumbnailFile" class="control-label">اگر تمایل به تغییر عکس کوچک دارید:</label>
+                <input type="file" name="UploadedThumbnailFile" id="UploadedThumbnailFile" class="form-control" />
+            </div>
+            <div class="form-group mt-2">
+                <label asp-for="Alt" class="control-label"></label>
+                <input asp-for="Alt" class="form-control" />
+                <span asp-validation-for="Alt" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label asp-for="SortOrder" class="control-label"></label>
+                <input type="text" asp-for="SortOrder" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+            <div class="form-check form-switch my-2">
+                <label asp-for="IsDefault" class="control-label">پیش فرض/غیرپیش فرض</label>
+                <input asp-for="IsDefault" class="form-check-input" type="checkbox" />
+            </div>
+            <div class="button-container mt-4">
+                <button type="submit" class="btn btn-success btnStyle">به روز رسانی</button>
+                <a style="margin-left:4px" class="btn btn-secondary btnStyle" asp-action="Index">برگشت</a>
+            </div>
+        </form>
+    </div>
+</div>

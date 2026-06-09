@@ -2,8 +2,12 @@
 
 namespace GolpaMotor.Models.ViewModels.UserManagement
 {
-    public class UserListItems
+    public class UserListItemsViewModel
     {
+        [Display(Name = "شناسه")]
+        public string UserId { get; set; }
+
+
         [Required(ErrorMessage = "لطفاً نام خود را وارد کنید.")]
         [MaxLength(60)]
         [Display(Name = "نام")]

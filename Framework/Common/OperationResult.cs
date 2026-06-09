@@ -7,10 +7,12 @@ using System.Threading.Tasks;
 
 namespace Framework.Common
 {
-    public class OperationResult(string operationName)
+    
+    public class OperationResult(string? operationName)
     {
+       
         public int? RecordID { get; set; }
-        public string OperationName { get; private set; } = operationName;
+        public string? OperationName { get; private set; } = operationName;
         public DateTime OperationDate { get; private set; } = DateTime.Now;
         public bool Success { get; private set; } = false;
         public string Message { get; private set; }

@@ -1,9 +1,11 @@
-using DomainModel.Models;
-using Microsoft.AspNetCore.Identity;
-using DataAccess.Services;
-using Microsoft.EntityFrameworkCore;
+
 using DataAccess.Repositories;
-using Microsoft.Extensions.FileProviders;
+using DataAccess.Services;
+using DomainModel.Models;
+using Framework.Repositories.Messages;
+using Framework.Services.Messages;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System.IO;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +32,9 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ICardRegistrationRepository, CardRegistrationRepository>();
+builder.Services.AddScoped<IFileManagementRepository, FileManagementRepository>();
+builder.Services.AddScoped<IFileTypeRepository, FileTypeRepository>();
+builder.Services.AddScoped<IGetMessageRepository, GetMessageRepository>();
 
 
 var app = builder.Build();
