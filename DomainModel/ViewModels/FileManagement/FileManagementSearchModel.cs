@@ -12,11 +12,7 @@ namespace DomainModel.ViewModels.FileManagement
         public int? FileID { get; set; }
         public int? FileTypeID { get; set; }
         public long? ProductID { get; set; }
-        public int? BlogID { get; set; }
-        public string? BlogName{ get; set; }
         public string? ProductName { get; set; }
-        //public string? FromRegDate { get; set; }
-        //public string? ToRegDate { get; set; }
         public bool? IsDefault { get; set; }
     }
 }

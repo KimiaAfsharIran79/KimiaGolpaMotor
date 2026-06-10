@@ -30,13 +30,6 @@ namespace DomainModel.ViewModels.FileManagement
         [Display(Name = "شناسه محصول")]
         public long? ProductID { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "شناسه وبلاگ باید یک عدد مثبت باشد.")]
-        [Display(Name = "شناسه وبلاگ")]
-        public int? BlogID { get; set; }
-
-
-
-
         [Required(ErrorMessage = "انتخاب فایل اجباری است.")]
         [Display(Name = "مسیر فایل")]
         public string FilePath { get; set; }

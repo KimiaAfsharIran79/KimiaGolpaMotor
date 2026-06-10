@@ -1,11 +1,8 @@
 ﻿using DataAccess.Services;
 using DomainModel.Models;
 using DomainModel.ViewModels.FileManagement;
-//using DomainModel.ViewModels.Product;
+using DomainModel.ViewModels.Product;
 using Framework.Common;
-using Framework.Repository;
-using Framework.Services;
-using Framework.Services.Messages;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -19,12 +16,10 @@ namespace DataAccess.Repositories
     public class FileManagementRepository : IFileManagementRepository
     {
         private readonly GolpaMotorDbContext db;
-        private readonly IGetMessageRepository MessageRepo;
 
-        public FileManagementRepository(GolpaMotorDbContext db, IGetMessageRepository MessageRepo)
+        public FileManagementRepository(GolpaMotorDbContext db)
         {
             this.db = db;
-            this.MessageRepo = MessageRepo;
         }
 
         public FileManagement ToDBModel(FileManagementAddEditModel model)
@@ -40,7 +35,6 @@ namespace DataAccess.Repositories
                 ProductID = model.ProductID,
                 SortOrder = model.SortOrder,
                 UploadDate =DateTime.Now,
-                //UploadingUserID = model.UploadingUserID,
             };
         }
 
@@ -55,9 +49,7 @@ namespace DataAccess.Repositories
                 FileTypeID = model.FileTypeID,
                 IsDefault = model.IsDefault,
                 ProductID = model.ProductID,
-                //SortOrder = model.SortOrder,
                 UploadDate = model.UploadDate,
-                //UploadingUserID = model.UploadingUserID,
             };
         }
 
@@ -69,16 +61,16 @@ namespace DataAccess.Repositories
             {
                 db.FileManagements.Add(file);
                 await db.SaveChangesAsync();
-                return op.ToSuccess(MessageRepo.GetMessage(15, 2));
+                return op.ToSuccess("File Added Successfully");
 
             }
             catch (Exception ex)
             {
-                return op.ToFailed(MessageRepo.GetMessage(15, 3));
+                return op.ToFailed("Error Happened:"+ex.Message);
             }
         }
 
-        public async Task UnsetDefaultFileForProduct(int ProductID)
+        public async Task UnsetDefaultFileForProduct(long ProductID)
         {
             var existingDefaultFile = await db.FileManagements
                 .FirstOrDefaultAsync(f => f.ProductID == ProductID && f.IsDefault);
@@ -88,7 +80,7 @@ namespace DataAccess.Repositories
             }
         }
 
-        public async Task UpdateDefaultFileForProduct(int ProductID, string newDefaultFilePath)
+        public async Task UpdateDefaultFileForProduct(long ProductID, string newDefaultFilePath)
         {
 
             var product = await db.Products.FirstOrDefaultAsync(p => p.ProductID == ProductID);
@@ -99,10 +91,6 @@ namespace DataAccess.Repositories
             }
         }
 
-        
-
-      
-
         public async Task<OperationResult> Delete(int FileID)
         {
             var op = new OperationResult("Delete");
@@ -111,15 +99,15 @@ namespace DataAccess.Repositories
             {
                 db.FileManagements.Remove(file);
                 await db.SaveChangesAsync();
-                return op.ToSuccess(MessageRepo.GetMessage(15, 5)); 
+                return op.ToSuccess("File Removed Successfully"); 
             }
             catch (Exception ex)
             {
-                return op.ToFailed(MessageRepo.GetMessage(15, 6));
+                return op.ToFailed(("Error Happened:")+ex.Message);
             }
         }
 
-        public async Task UpdateDefaultImageForProduct(int ProductID, string defaultImagePath)
+        public async Task UpdateDefaultImageForProduct(long ProductID, string defaultImagePath)
         {
             var product = await db.Products.FirstOrDefaultAsync(p => p.ProductID == ProductID);
             if (product != null)
@@ -129,41 +117,39 @@ namespace DataAccess.Repositories
             }
         }
 
-   
+        public async Task<List<FileManagementListItem>> GetAll()
+        {
+            var fileManagements = await (
+                from f in db.FileManagements
+                join p in db.Products on f.ProductID equals p.ProductID into productJoin
+                from p in productJoin.DefaultIfEmpty()
+                join ft in db.FileTypes on f.FileTypeID equals ft.FileTypeID
+                select new
+                {
+                    f.FileID,
+                    f.FilePath,
+                    f.IsDefault,
+                    f.FileTypeID,
+                    ft.FileTypeName,
+                    ProductName = p != null ? p.ProductName : "این فایل متعلق به محصول نیست.",
+                }
+            ).ToListAsync();
 
-        //public async Task<List<FileManagementListItem>> GetAll()
-        //{
-        //    var fileManagements = await (
-        //        from f in db.FileManagements
-        //        join p in db.Products on f.ProductID equals p.ProductID into productJoin
-        //        from p in productJoin.DefaultIfEmpty() // اگر محصول مرتبط وجود نداشت
-        //        join ft in db.FileTypes on f.FileTypeID equals ft.FileTypeID
-        //        select new
-        //        {
-        //            f.FileID,
-        //            f.FilePath,
-        //            f.IsDefault,
-        //            f.FileTypeID,
-        //            ft.FileTypeName,
-        //            ProductName = p != null ? p.ProductName : "این فایل متعلق به محصول نیست.",
-        //        }
-        //    ).ToListAsync();
-            
-        //    if (!fileManagements.Any())
-        //        return new List<FileManagementListItem>();
+            if (!fileManagements.Any())
+                return new List<FileManagementListItem>();
 
-        //    var result = fileManagements.Select(f => new FileManagementListItem
-        //    {
-        //        FileID = f.FileID,
-        //        FilePath = f.FilePath,
-        //        FileTypeName = f.FileTypeName,
-        //        FileTypeID= f.FileTypeID,
-        //        IsDefault = f.IsDefault,
-        //        ProductName = f.ProductName,
-        //    }).ToList();
+            var result = fileManagements.Select(f => new FileManagementListItem
+            {
+                FileID = f.FileID,
+                FilePath = f.FilePath,
+                FileTypeName = f.FileTypeName,
+                FileTypeID = f.FileTypeID,
+                IsDefault = f.IsDefault,
+                ProductName = f.ProductName,
+            }).ToList();
 
-        //    return result;
-        //}
+            return result;
+        }
 
         public async Task<OperationResult> RemoveFile(int FileID)
         {
@@ -171,20 +157,20 @@ namespace DataAccess.Repositories
             var file = await db.FileManagements.FirstOrDefaultAsync(f => f.FileID == FileID);
             if (file == null)
             {
-                return op.ToFailed(MessageRepo.GetMessage(15, 4));
+                return op.ToFailed("File Cant be removed");
             }
             if (file != null && file.FilePath != string.Empty && file.FilePath.ToLower() != "~/pics/noimage.jpg"|| file.FilePath.ToLower() != "~/pics/nofile.png")
             {
                 file.FilePath= "~/pics/nofile.png";
                 file.ThumbnailFile= "~/pics/nofile.png";
                 db.SaveChanges();
-                return op.ToSuccess(MessageRepo.GetMessage(15, 16));
+                return op.ToSuccess("File Removed Successfully");
             }
-            return op.ToFailed(MessageRepo.GetMessage(15, 17));
+            return op.ToFailed("File Cant be removed");
         }
 
         
-        public async Task UpdateProductDefaultImage(int ProductID, string defaultImagePath)
+        public async Task UpdateProductDefaultImage(long ProductID, string defaultImagePath)
         {
             var product = await db.Products.FirstOrDefaultAsync(p => p.ProductID == ProductID);
             if (product != null)
@@ -200,7 +186,7 @@ namespace DataAccess.Repositories
             return ToViewModel(file);
         }
 
-        public async Task<FileManagement> GetDefaultFileForProduct(int ProductID)
+        public async Task<FileManagement> GetDefaultFileForProduct(long ProductID)
         {
             return await db.FileManagements.AsNoTracking().FirstOrDefaultAsync(f => f.ProductID == ProductID && f.IsDefault);
         }
@@ -264,14 +250,14 @@ namespace DataAccess.Repositories
 
             if (f == null)
             {
-                return op.ToFailed(MessageRepo.GetMessage(15, 4));
+                return op.ToFailed("File Cant be removed");
             }
             try
             {
                 var existingFile = await db.FileManagements.FirstOrDefaultAsync(c => c.FileID == model.FileID);
                 if (existingFile == null)
                 {
-                    return op.ToFailed(MessageRepo.GetMessage(15, 4));
+                    return op.ToFailed("File Cant be removed");
                 }
 
                 // بررسی و تنظیم تاریخ UploadDate به یک تاریخ معتبر اگر نیاز باشد
@@ -279,25 +265,18 @@ namespace DataAccess.Repositories
                 {
                     previousRegistrationDate = new DateTime(1753, 1, 1); // تنظیم به تاریخ معتبر
                 }
-
-                // استفاده از SetValues برای به روزرسانی سایر فیلدها
                 db.Entry(existingFile).CurrentValues.SetValues(f);
 
-                // بازگرداندن تاریخ قبلی به UploadDate
                 existingFile.UploadDate = previousRegistrationDate;
 
                 await db.SaveChangesAsync();
-                return op.ToSuccess(MessageRepo.GetMessage(15, 7));
+                return op.ToSuccess("File Removed Successfully");
             }
             catch (Exception ex)
             {
-                return op.ToFailed(MessageRepo.GetMessage(15, 8));
+                return op.ToFailed(("File Cant be removed")+ex.Message);
             }
         }
 
-        public Task<List<FileManagementListItem>> GetAll()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

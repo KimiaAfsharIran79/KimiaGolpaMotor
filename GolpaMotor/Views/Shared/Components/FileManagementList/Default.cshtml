@@ -35,35 +35,6 @@
                                     </div>
                                 </div>
                             }
-
-                            else if (item.FileTypeID == 2) // صوت
-                            {
-                                @if (string.IsNullOrEmpty(item.FilePath) || item.FilePath.Contains("nofile"))
-                                {
-                                    <img src="@Url.Content("~/pics/nofile.png")" alt="فایلی موجود نیست" class="table-image" />
-                                }
-                                else
-                                {
-                                    <audio class="table-image" controls>
-                                        <source src='@Url.Content(item.FilePath)' type="audio/mpeg">
-                                        مرورگر شما از تگ صوتی پشتیبانی نمی‌کند.
-                                    </audio>
-                                }
-                            }
-                            else if (item.FileTypeID == 4) // فیلم
-                            {
-                                @if (string.IsNullOrEmpty(item.FilePath) || item.FilePath.Contains("nofile"))
-                                {
-                                    <img src="@Url.Content("~/pics/nofile.png")" alt="فایلی موجود نیست" class="table-image" />
-                                }
-                                else
-                                {
-                                    <video class="table-image" width="80" height="60" controls>
-                                        <source src='@Url.Content(item.FilePath)' type="video/mp4">
-                                        مرورگر شما از تگ ویدیویی پشتیبانی نمی‌کند.
-                                    </video>
-                                }
-                            }
                             else if (item.FileTypeID == 3) // پی دی اف
                             {
                                 @if (string.IsNullOrEmpty(item.FilePath) || item.FilePath.Contains("nofile"))
@@ -76,7 +47,6 @@
                                 }
                             }
                         </td>
-
 
                         <td>
                             <div class="dropdown action-buttons">

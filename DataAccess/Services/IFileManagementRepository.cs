@@ -16,13 +16,14 @@ namespace DataAccess.Services
         Task<OperationResult> Delete(int FileID);
         Task<OperationResult> Update(FileManagementAddEditModel model);
         Task<FileManagementAddEditModel> Get(int FileID);
-        Task<FileManagement> GetDefaultFileForProduct(int ProductID);
+        Task<FileManagement> GetDefaultFileForProduct(long ProductID);
         Task<List<FileManagementListItem>> GetAll();
         Task<FileManagementListComplex> Search(FileManagementSearchModel searchModel);
         Task<OperationResult> RemoveFile(int FileID);
-        Task UnsetDefaultFileForProduct(int ProductID);
-        Task UpdateDefaultFileForProduct(int ProductID, string newDefaultFilePath);
-        Task UpdateDefaultImageForProduct(int ProductID, string defaultImagePath);
-        Task UpdateProductDefaultImage(int productID, string defaultImagePath);
+        Task UnsetDefaultFileForProduct(long ProductID);
+        Task UpdateDefaultFileForProduct(long ProductID, string newDefaultFilePath);
+        Task UpdateDefaultImageForProduct(long ProductID, string defaultImagePath);
+        Task UpdateProductDefaultImage(long productID, string defaultImagePath);
+
     }
 }

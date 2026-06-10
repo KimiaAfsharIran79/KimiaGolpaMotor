@@ -8,6 +8,6 @@ namespace Framework.Services
 {
     public interface IBaseRepositorySearchable<TModel, TKey, TListItem, TSearchModel, TComplexModel> : IBaseRepository<TModel, TKey, TListItem>
     {
-        Task<TComplexModel> Search(TSearchModel searchModel);   // عملیات جستجو با استفاده از مدل جستجو
+        Task<TComplexModel> Search(TSearchModel searchModel); 
     }
 }

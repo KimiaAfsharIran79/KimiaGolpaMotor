@@ -2,11 +2,12 @@
 using DataAccess.Repositories;
 using DataAccess.Services;
 using DomainModel.Models;
-using Framework.Repositories.Messages;
-using Framework.Services.Messages;
+using GolpaMotor.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -34,7 +35,9 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ICardRegistrationRepository, CardRegistrationRepository>();
 builder.Services.AddScoped<IFileManagementRepository, FileManagementRepository>();
 builder.Services.AddScoped<IFileTypeRepository, FileTypeRepository>();
-builder.Services.AddScoped<IGetMessageRepository, GetMessageRepository>();
+builder.Services.AddScoped<IFileManager,FileManager>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
 
 
 var app = builder.Build();

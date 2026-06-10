@@ -11,7 +11,6 @@ namespace DomainModel.ViewModels.FileManagement
         public int FileID { get; set; }
         public string FileTypeName{ get; set; }
         public string? ProductName { get; set; }
-        public string? BlogName { get; set; }
         public string FilePath { get; set; }
         public string ThumbnailPath { get; set; }
         public bool IsDefault { get; set; }

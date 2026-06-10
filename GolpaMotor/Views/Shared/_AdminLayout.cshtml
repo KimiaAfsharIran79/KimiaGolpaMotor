@@ -64,6 +64,40 @@
         <script src="~/topkala-admin_c1l4/topkala-admin/dist/js/adminlte.min.js"></script>
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $("#btnSearch").on("click", function () {
+        doSearch();
+        });
+        function doSearch(pageIndex) {
+        let action = $("#btnSearch").attr("data-action");
+        let controller = $("#btnSearch").attr("data-controller");
+        let formid = "#" + $("#btnSearch").attr("data-form-id");
+
+        if (!action || !controller || !$(formid).length) {
+        console.error("مشکل در مقادیر دکمه یا فرم جستجو.");
+        return;
+        }
+
+        let sendingUrl = `/${controller}/${action}`;
+
+        let formData = $(formid).serialize(); // داده‌های فرم سرچ
+        if (pageIndex !== undefined) {
+        formData += `&PageIndex=${pageIndex}`; // اگر پیج جدیدی انتخاب شده
+        }
+
+        $.get(sendingUrl, formData + "&_=" + new Date().getTime())
+        .done(function (response) {
+        $("#dvList").html(response);
+        })
+        .fail(function () {
+        alert("خطا در جستجو رخ داده است.");
+        });
+        }
+    </script>
+
+
+
         @RenderSection("Scripts", required: false)
     </body>
 
