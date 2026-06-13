@@ -1,0 +1,11 @@
+﻿@model IEnumerable<GolpaMotor.Models.ViewModels.UserManagement.UserListItemsViewModel>;
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="text-center action-section">
+    @Html.ActionLink("ثبت جدید", "Register", "Account", new { @class = "btn btn-Success btn-add" })
+</div>
+<div id="dvList" class="data-list">
+    @await Component.InvokeAsync("UserList", Model)
+</div>

@@ -10,7 +10,7 @@ namespace DomainModel.ViewModels.FileManagement
     public class FileManagementAddEditModel
     {
         public int FileID { get; set; }
-        public int UploadingUserID { get; set; }
+        public string UploadingUserID { get; set; }
         public DateTime UploadDate { get; set; }
 
         public string? PreviousFileName { get; set; }

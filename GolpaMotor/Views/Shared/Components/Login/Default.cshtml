@@ -5,7 +5,7 @@
         فرم زیر را تکمیل کنید و ورود بزنید
     </p>
         <div class="login-box">
-            <form asp-controller="Account" asp-action="Login" method="post" class="d-flex flex-column">
+        <form asp-controller="Account" asp-action="Login" method="post" enctype="multipart/form-data" class="d-flex flex-column">
             <div class="input-group">
                 <span class="icon"><i class="fa fa-envelope-o"></i></span>
                 <input type="email" name="email" placeholder="ایمیل" class="form-control mb-2" />
@@ -15,10 +15,10 @@
                 <input name="password" placeholder="رمز عبور" type="password" class="form-control mb-2" />
             </div> 
             <button type="submit" class="btn-login">ورود</button>
-            </form>
+        </form>
         <form asp-controller="Account" asp-action="Register" class="d-flex flex-column">
             <button type="submit" class="btn-Register">ثبت نام</button>
-            </form>
+        </form>
         
 
             <div class="remember-row"><label>مرا به خاطر بسپار<input type="checkbox"></label></div>

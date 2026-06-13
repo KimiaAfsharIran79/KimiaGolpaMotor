@@ -16,6 +16,9 @@ namespace DomainModel.Models
         public int? ProvinceID { get; set; }
 
         public int? CityID { get; set; }
+        public string? Address { get; set; }
+        public string? PostalCode { get; set; }
+        public string? ProfileImageUrl { get; set; }
 
         public bool IsActive { get; set; }
 

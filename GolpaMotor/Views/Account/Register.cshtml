@@ -1,4 +1,4 @@
-@model GolpaMotor.Models.ViewModels.UserManagement.RegisterViewModel
+@model GolpaMotor.Models.ViewModels.Account.RegisterViewModel
 @{
     ViewData["Title"] = "Register";
 }
@@ -67,7 +67,7 @@
             let provinceId = $(this).val();
 
             $("#citySelect").empty();
-            $("#citySelect").append('<option value="">شهر</option>');
+            // $("#citySelect").append('<option value="">شهر</option>');
 
             if (!provinceId)return;
 

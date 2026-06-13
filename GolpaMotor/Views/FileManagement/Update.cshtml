@@ -1,7 +1,7 @@
 ﻿@model DomainModel.ViewModels.FileManagement.FileManagementAddEditModel
 @{
     SelectList FileTypes = (SelectList)ViewBag.FileTypes;
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 @{
     var redirectUrl = Context.Request.Headers["Referer"].ToString();

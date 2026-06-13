@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace GolpaMotor.Models
+namespace GolpaMotor.Models.ViewModels.WarrantyCard
 {
     public class CardRegisterationViewModel
     {

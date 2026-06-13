@@ -1,6 +1,7 @@
 using DataAccess.Services;
 using DomainModel.Models;
 using DomainModel.ViewModels;
+using GolpaMotor.Models.ViewModels.Account;
 using GolpaMotor.Models.ViewModels.UserManagement;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -33,7 +34,7 @@ namespace GolpaMotor.Controllers
     private async Task<SelectList> BindProvince()
     {
         var provinces = await _userRepository.GetProvinces();
-        provinces.Insert(0, new Province { ProvinceID = -1, Name = "انتخاب استان" });
+        //provinces.Insert(0, new Province { ProvinceID = -1, Name = "انتخاب استان" });
         SelectList lst = new SelectList(provinces, "ProvinceID", "Name");
         return lst;
     }
@@ -42,7 +43,7 @@ namespace GolpaMotor.Controllers
         var roles = await _roleManager.Roles
             .Select(r => new SelectListItem { Value = r.Name, Text = r.Name }).ToListAsync();
 
-        roles.Insert(0, new SelectListItem { Value = "", Text = "انتخاب نقش" });
+        //roles.Insert(0, new SelectListItem { Value = "", Text = "انتخاب نقش" });
 
         return roles;
     }
@@ -104,8 +105,11 @@ namespace GolpaMotor.Controllers
             if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl)) return Redirect(model.ReturnUrl);
             if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
             {
-                return RedirectToAction("Index", "Account");
-            }
+                    //var user = await _userManager.FindByEmailAsync(model.Email);
+                    //return View("~/Views/Admin/Index.cshtml", user);
+
+                    return RedirectToAction("Manage");
+                }
             return RedirectToAction("Index", "Home");
         }
 
@@ -273,8 +277,21 @@ namespace GolpaMotor.Controllers
         if (user == null)
             return RedirectToAction("Login");
 
-        var vm = new ManageViewModel { Email = user.Email ?? string.Empty, UserName = user.UserName ?? string.Empty };
-        return View(vm);
+        var vm = new ManageViewModel { 
+            Email = user.Email ?? string.Empty,
+            UserName = user.UserName ?? string.Empty ,
+            FirstName = user.FirstName ?? string.Empty ,
+            LastName= user.LastName ?? string.Empty ,
+            PhoneNumber= user.PhoneNumber ?? string.Empty ,
+            PostalCode= user.PostalCode ?? string.Empty ,
+            Province=user.Province?.Name ?? string.Empty,
+            City=user.City?.Name ?? string.Empty,
+            Address=user.Address ?? string.Empty,
+            Password=user.PasswordHash ?? string.Empty,
+            ProfileImageUrl=user.ProfileImageUrl ?? string.Empty,
+
+        };
+        return View("~/Views/Admin/Index.cshtml", vm);
     }
 
     [HttpPost]

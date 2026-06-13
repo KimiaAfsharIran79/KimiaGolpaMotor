@@ -1,0 +1,269 @@
+﻿@model GolpaMotor.Models.ViewModels.Account.ManageViewModel
+
+
+@{
+    ViewData["Title"] = "پروفایل ادمین";
+    Layout = "_AdminLayout";
+}
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+        background: #f3f5f7;
+    }
+
+    .profile-page {
+        direction: rtl;
+        padding: 20px;
+    }
+
+    .topbar {
+        background: #04264e;
+        border-radius: 12px;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+    }
+
+    .search-box input {
+        width: 320px;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 18px;
+        outline: none;
+    }
+
+    .top-icons {
+        display: flex;
+        gap: 20px;
+    }
+
+    .icon {
+        width: 42px;
+        height: 42px;
+        background: white;
+        color: #04264e;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .page-title {
+        margin: 25px 0;
+        color: #234;
+        font-weight: 700;
+    }
+
+    .card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .profile-avatar img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 4px solid #eb792d;
+        object-fit: cover;
+    }
+
+    .profile-info h2 {
+        color: #0a5a46;
+        margin-bottom: 10px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        color: #0a5a46;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .edit-btn {
+        border: none;
+        background: #eb792d;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .info-grid,
+    .address-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 25px;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .label {
+        color: #888;
+        font-size: 14px;
+    }
+
+    .value {
+        font-weight: 600;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #eee;
+        margin-bottom: 25px;
+    }
+
+    @@media(max-width:768px) {
+        .info-grid,
+        .address-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="profile-page">
+
+    <div class="topbar">
+
+        <div class="top-icons">
+            <div>
+                <div class="icon">
+                    <i class="fa fa-bell"></i>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-envelope"></i>
+                </div>
+            </div>
+            <div>
+                @DateTime.Now.ToString("yyyy/MM/dd")
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="profile-header">
+
+            <div class="profile-info">
+                <h2>
+                    Hello @(Model.FirstName + " " + Model.LastName)
+                </h2>
+                @* <p>@Model.Role</p> *@
+            </div>
+
+            <div class="profile-avatar">
+                <img src="@Model.ProfileImageUrl" alt="Profile" />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+
+        <div class="section-header">
+            <button class="edit-btn">ویرایش</button>
+            <div class="section-title">اطلاعات شخصی</div>
+        </div>
+
+        <hr />
+
+        <div class="info-grid">
+
+            <div class="info-item">
+                <span class="label">نام کاربری</span>
+                <span class="value">@Model.UserName</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">کلمه ورود</span>
+                <span class="value">@Model.Password</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">نام</span>
+                <span class="value">@Model.FirstName</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">نام خانوادگی</span>
+                <span class="value">@Model.LastName</span>
+            </div>
+
+
+            <div class="info-item">
+                <span class="label">ایمیل</span>
+                <span class="value">@Model.Email</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">شماره تماس</span>
+                <span class="value">@Model.PhoneNumber</span>
+            </div>
+
+            @* <div class="info-item">
+                <span class="label">نقش کاربری</span>
+                <span class="value">@Model.Role</span>
+            </div> *@
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="section-header">
+            <button class="edit-btn">ویرایش</button>
+            <div class="section-title">آدرس</div>
+        </div>
+
+        <hr />
+
+        <div class="address-grid">
+
+            <div class="info-item">
+                <span class="label">استان</span>
+                <span class="value">@Model.Province</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">شهر</span>
+                <span class="value">@Model.City</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">کد پستی</span>
+                <span class="value">@Model.PostalCode</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

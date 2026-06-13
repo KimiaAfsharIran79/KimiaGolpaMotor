@@ -295,7 +295,7 @@ namespace GolpaMotor.Controllers
                 return View(fileManagement);
             }
 
-            int registeringUserId = int.Parse(userIdClaim.Value);
+            string registeringUserId = userIdClaim.Value;
             bool isAdmin = User.IsInRole("Admin");
 
             fileToUpdate.FileID = fileManagement.FileID;
@@ -359,8 +359,8 @@ namespace GolpaMotor.Controllers
                 return View(fileManagement);
             }
 
-            int registeringUserId = int.Parse(userIdClaim.Value);
-            bool isAdmin = User.IsInRole("AdminSite");
+            string registeringUserId = userIdClaim.Value;
+            bool isAdmin = User.IsInRole("Admin");
             newFile.FileID = fileManagement.FileID;
             newFile.UploadingUserID = registeringUserId;
             newFile.UploadDate = fileManagement.UploadDate;
