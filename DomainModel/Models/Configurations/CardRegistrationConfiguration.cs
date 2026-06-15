@@ -36,7 +36,7 @@ namespace DomainModel.Models.Configurations
                 .WithMany(x => x.CardRegistrations)
                 .HasForeignKey(x => x.UserID);
 
-            builder.HasOne(x => x.WarranteeCard)
+            builder.HasOne(x => x.WarrantyCard)
                 .WithMany(x => x.CardRegistrations)
                 .HasForeignKey(x => x.WarrantyCardID);
         }

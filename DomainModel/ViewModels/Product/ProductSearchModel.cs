@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DomainModel.ViewModels.Product
 {
-    public class ProductSearchModel:PageModel
+    public class ProductSearchModel : PageModel
     {
         public long ProductID { get; set; }
 
@@ -24,6 +24,7 @@ namespace DomainModel.ViewModels.Product
         [Display(Name = "امتیاز محصول")]
         public int ProductPoint { get; set; }
         public bool? IsDeleted { get; set; }
+        public bool? IsAvailable { get; set; }
 
     }
 }

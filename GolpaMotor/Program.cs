@@ -1,11 +1,13 @@
-
+﻿
 using DataAccess.Repositories;
 using DataAccess.Services;
+using DomainModel.DataSeeder;
+using DomainModel.IdentitySeeder;
 using DomainModel.Models;
 using GolpaMotor.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System.IO;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,12 +26,12 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.SignIn.RequireConfirmedAccount = false;
 })
 .AddEntityFrameworkStores<GolpaMotorDbContext>()
-
 .AddDefaultTokenProviders();
 
 builder.Services.AddRazorPages();
 
 builder.Services.AddControllersWithViews();
+
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ICardRegistrationRepository, CardRegistrationRepository>();
@@ -37,10 +39,34 @@ builder.Services.AddScoped<IFileManagementRepository, FileManagementRepository>(
 builder.Services.AddScoped<IFileTypeRepository, FileTypeRepository>();
 builder.Services.AddScoped<IFileManager,FileManager>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "RequestVerificationToken";
+});
 
 
 
 var app = builder.Build();
+
+//IdentitySeeder_DataSeeder
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    await RoleSeeder.SeedAsync(services);
+    await AdminSeeder.SeedAsync(services);
+
+    await ProvinceSeeder.SeedAsync(services);
+    await CitySeeder.SeedAsync(services);
+    await CustomerTypeSeeder.SeedAsync(services);
+    await TransactionTypeSeeder.SeedAsync(services);
+    await RewardCatalogSeeder.SeedAsync(services);
+    await ProductSeeder.SeedAsync(services);
+    await WarrantyCardSeeder.SeedAsync(services);
+    await RewardDeliveryStatusSeeder.SeedAsync(services);
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseMigrationsEndPoint();

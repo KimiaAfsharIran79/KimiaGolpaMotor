@@ -1,0 +1,68 @@
+﻿@model List<DomainModel.ViewModels.Product.ProductListItem>
+@using GolpaMotor.Helpers
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>   
+            <th>عکس محصول</th>
+            <th>نام محصول</th>
+            <th>امتیاز</th>
+            <th>وضعیت</th>
+            <td>جزئیات</td>
+            <td>ویرایش</td>
+            <td>حذف</td>
+            <td>حذف عکس</td>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var prod in Model)
+        {
+            <tr>
+
+                <td>
+                    @* <img src="@item.ImageUrl" style="width:90px;height:90px;object-fit:cover;border-radius:8px;" /> *@
+                    <img src="@ImageHelper.Fix(prod.ImageUrl)" style="width:90px;height:90px;object-fit:cover;border-radius:8px;" />
+                    @* <img src="/ImageProducts/@prod.ImageUrl"
+                         style="width:90px;height:90px;object-fit:cover;" /> *@
+                </td>
+
+                <td>@prod.ProductName</td>
+
+                <td>@prod.ProductPoint</td>
+
+                <td>
+                    @(prod.IsAvailable ? "موجود" : "ناموجود")
+                </td>
+
+                <td>
+                    <button class="btn btn-info btnDetails" data-id="@prod.ProductID">
+                        جزئیات
+                    </button>
+                </td>
+
+                <td>
+                    <button class="btn btn-warning btn-sm btnEdit" data-id="@prod.ProductID">
+                        ویرایش
+                    </button>
+                </td>
+
+                <td>
+                    <button class="btn btn-danger btn-sm btnDelete" data-id="@prod.ProductID">
+                        حذف
+                    </button>
+                </td>
+
+                <td>
+                    <button class="btn btn-sm btn-danger btnRemovePicture" data-id="@prod.ProductID">
+                        حذف عکس
+                    </button>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

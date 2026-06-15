@@ -18,15 +18,13 @@ namespace GolpaMotor.Controllers
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
-    private readonly GolpaMotorDbContext _db;
     private readonly RoleManager<IdentityRole> _roleManager;
     private readonly IUserRepository _userRepository;
 
-    public AccountController(UserManager<ApplicationUser> userManager, IUserRepository userRepository, SignInManager<ApplicationUser> signInManager, DomainModel.Models.GolpaMotorDbContext db, Microsoft.AspNetCore.Identity.RoleManager<IdentityRole> roleManager)
+    public AccountController(UserManager<ApplicationUser> userManager, IUserRepository userRepository, SignInManager<ApplicationUser> signInManager, Microsoft.AspNetCore.Identity.RoleManager<IdentityRole> roleManager)
     {
         _userManager = userManager;
         _signInManager = signInManager;
-        _db = db;
         _roleManager = roleManager;
         _userRepository = userRepository;
     }
@@ -65,7 +63,7 @@ namespace GolpaMotor.Controllers
     [HttpGet("Admin")]
     public async Task<IActionResult> Index()
     {
-        IEnumerable<UserListItems> DbUsers = await _userRepository.GetAllUsers();
+        IEnumerable<UserListItem> DbUsers = await _userRepository.GetAllUsers();
         IEnumerable<UserListItemsViewModel> userListViewModel = new List<UserListItemsViewModel>();
         if (DbUsers.Any())
         {

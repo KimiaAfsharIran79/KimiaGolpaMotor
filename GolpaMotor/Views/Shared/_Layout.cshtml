@@ -22,10 +22,13 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><div class="logo">GOLPA <span>MOTOR</span></div></a>
-                     <input class="search" placeholder="جستوجو برای محصول...">
-                    <form asp-controller="WarrantyCard" asp-action="Index" method="post" class="form-horizontal">
+                     <input class="search" placeholder="جستجو برای محصول...">
+                    @* <form asp-controller="WarrantyManagement" asp-action="Index" method="post" class="form-horizontal">
                         <button class="form-control bg-transparent cardRegister" type="submit">ثبت کارت گارانتی</button>
-                     </form>
+                     </form> *@
+                    <a asp-controller="WarrantyManagement" asp-action="Index" class="btn btn-primary cardRegister">
+                        ثبت کارت گارانتی
+                    </a>
                     <partial name="_LoginPartial" />
                 </div>
             </div>

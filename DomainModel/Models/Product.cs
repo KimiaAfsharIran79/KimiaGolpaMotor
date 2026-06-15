@@ -22,6 +22,7 @@ namespace DomainModel.Models
 
         public bool IsAvailable { get; set; }
 
+        //public DateTime CreatedDate { get; set; } = DateTime.Now; 
         public virtual ICollection<WarrantyCard> WarrantyCards { get; set; }
             = new HashSet<WarrantyCard>();
         public virtual ICollection<FileManagement> FileManagements { get; set; }

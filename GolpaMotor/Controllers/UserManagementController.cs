@@ -18,7 +18,7 @@ namespace GolpaMotor.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            IEnumerable<UserListItems> DbUsers = await _userRepository.GetAllUsers();
+            IEnumerable<UserListItem> DbUsers = await _userRepository.GetAllUsers();
             IEnumerable<UserListItemsViewModel> userListViewModel = new List<UserListItemsViewModel>();
             if (DbUsers.Any())
             {

@@ -8,6 +8,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Views\Shared\Components\UserManagement\**" />
+    <Content Remove="Views\Shared\Components\UserManagement\**" />
+    <EmbeddedResource Remove="Views\Shared\Components\UserManagement\**" />
+    <None Remove="Views\Shared\Components\UserManagement\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EPPlus" Version="8.6.0" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.27" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.27" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.27" />
@@ -29,7 +37,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Views\Shared\Components\UserManagement\" />
     <Folder Include="wwwroot\Images\" />
   </ItemGroup>
 

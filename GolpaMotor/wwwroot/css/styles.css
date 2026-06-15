@@ -387,6 +387,21 @@ label, .top-label, .role-title {
 }
 
 
+/*--------------CardRegistration--------------*/
+
+.cardRegister {
+    background: none;
+    border: none;
+}
+
+    .cardRegister:hover,
+    .cardRegister:focus {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+
 -------------------------------------------
 /*LoginForm*/
 

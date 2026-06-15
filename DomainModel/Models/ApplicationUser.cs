@@ -16,8 +16,11 @@ namespace DomainModel.Models
         public int? ProvinceID { get; set; }
 
         public int? CityID { get; set; }
+
         public string? Address { get; set; }
+
         public string? PostalCode { get; set; }
+
         public string? ProfileImageUrl { get; set; }
 
         public bool IsActive { get; set; }
@@ -25,13 +28,13 @@ namespace DomainModel.Models
         public bool IsConfirmedCode { get; set; }
 
         public DateTime RegisterDate { get; set; } = DateTime.Now;
-
+        //مالی
         public string? CreditCartNumber { get; set; }
 
         public string? IBAN { get; set; }
 
         public string? AccountNumber { get; set; }
-
+        //امتیاز
         public int? TotalEarnedPoints { get; set; }
 
         public int? TotalSettledPoints { get; set; }

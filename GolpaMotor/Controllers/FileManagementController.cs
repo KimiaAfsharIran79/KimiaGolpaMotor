@@ -1,6 +1,4 @@
-﻿
-using DomainModel.Models;
-
+﻿using DomainModel.Models;
 using DomainModel.ViewModels.FileManagement;
 using Framework.Common;
 using Framework.Services.Messages;

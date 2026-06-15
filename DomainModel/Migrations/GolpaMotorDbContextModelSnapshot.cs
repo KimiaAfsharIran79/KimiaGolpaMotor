@@ -836,7 +836,7 @@ namespace DomainModel.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DomainModel.Models.WarrantyCard", "WarranteeCard")
+                    b.HasOne("DomainModel.Models.WarrantyCard", "WarrantyCard")
                         .WithMany("CardRegistrations")
                         .HasForeignKey("WarrantyCardID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -844,7 +844,7 @@ namespace DomainModel.Migrations
 
                     b.Navigation("User");
 
-                    b.Navigation("WarranteeCard");
+                    b.Navigation("WarrantyCard");
                 });
 
             modelBuilder.Entity("DomainModel.Models.City", b =>

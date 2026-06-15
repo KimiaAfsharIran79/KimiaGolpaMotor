@@ -34,6 +34,6 @@ namespace DomainModel.Models
 
         public virtual ApplicationUser User { get; set; } = null!;
 
-        public virtual WarrantyCard WarranteeCard { get; set; } = null!;
+        public virtual WarrantyCard WarrantyCard { get; set; } = null!;
     }
 }

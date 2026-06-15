@@ -10,20 +10,19 @@ namespace DataAccess.Repositories
 {
     public class UserRepository : IUserRepository
     {
-        private readonly UserManager<ApplicationUser> _userManager;
-        private readonly GolpaMotorDbContext _db;
+        private readonly UserManager<ApplicationUser> userManager;
+        private readonly GolpaMotorDbContext db;
 
         public UserRepository(UserManager<ApplicationUser> userManager, GolpaMotorDbContext db)
         {
-            _userManager = userManager;
-            _db = db;
+            userManager = userManager;
+            db = db;
         }
 
-
-        public async Task<List<UserListItems>> GetAllUsers()
+        public async Task<List<UserListItem>> GetAllUsers()
     {
-        return await _userManager.Users
-            .Select(u => new UserListItems
+        return await userManager.Users
+            .Select(u => new UserListItem
             {
                 UserId = u.Id,
                 FirstName = u.FirstName,
@@ -38,11 +37,11 @@ namespace DataAccess.Repositories
     }
         public async Task<List<City>> GetCitiesByProvinceId(int provinceId)
         {
-            return await _db.Cities.Where(c => c.ProvinceID == provinceId).ToListAsync();
+            return await db.Cities.Where(c => c.ProvinceID == provinceId).ToListAsync();
         }
         public async Task<List<Province>> GetProvinces()
         {
-            return await _db.Provinces.ToListAsync();
+            return await db.Provinces.ToListAsync();
         }
     }
 }

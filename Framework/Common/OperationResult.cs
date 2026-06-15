@@ -11,7 +11,7 @@ namespace Framework.Common
     public class OperationResult(string? operationName)
     {
        
-        public int? RecordID { get; set; }
+        public long? RecordID { get; set; }
         public string? OperationName { get; private set; } = operationName;
         public DateTime OperationDate { get; private set; } = DateTime.Now;
         public bool Success { get; private set; } = false;
@@ -23,7 +23,7 @@ namespace Framework.Common
             this.Message = message;
             return this;
         }
-        public OperationResult ToSuccess(string message,int recordId)
+        public OperationResult ToSuccess(string message,long recordId)
         {
             this.RecordID = recordId;
             this.Success = true;
@@ -36,7 +36,7 @@ namespace Framework.Common
             this.Message = Message;
             return this;
         }
-        public OperationResult ToFailed(string Message, int recordId)
+        public OperationResult ToFailed(string Message, long recordId)
         {
             this.RecordID = recordId;
             this.Success = false;

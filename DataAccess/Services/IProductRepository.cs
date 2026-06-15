@@ -10,22 +10,27 @@ using System.Threading.Tasks;
 
 namespace DataAccess.Services
 {
-    public interface IProductRepository : IBaseRepositorySearchable<ProductAddEditModel, long, ProductListItem, ProductSearchModel, ProductListComplex>
+    public interface IProductRepository 
     {
-        Task<OperationResult> Add(ProductAddEditModel model); 
-        Task<ProductAddEditModel> Get(long ProductID); 
+        Task<OperationResult> Add(ProductAddEditModel product);
+        Task<OperationResult> Update(ProductAddEditModel product);
+        Task<OperationResult> Delete(long productID);
+        Task<ProductAddEditModel?> Get(long productID);
+        Task<List<ProductListItem>> GetAll();
+        Task<ProductDetailsModel?> GetDetails(long productID);
+        Task<bool> Exists(long productID);
+        Task<ProductListComplexModel> Search(ProductSearchModel sm);
+        Task RemoveImage(long productID);
+
+        //آراد
         Task<string> GetProductNameById(long? ProductID);
-        Task<List<ProductListItem>> GetAllProducts();
         Task<List<FileManagementListItem>> GetProductFiles(long ProductID);
-        Task<OperationResult> Update(ProductAddEditModel model);
+        Task<List<ProductListItem>> GetAllProducts();
         Task<OperationResult> UpdateFilePath(int fileId, string newPath);
-        Task<OperationResult> Delete(long ProductID);
         Task<OperationResult> DeleteFilesByProductID(long ProductID);
         Task<OperationResult> RemoveProductDefaultFile(long ProductID);
         Task<bool> IsProductDeleted(long productID);
-        Task<ProductListComplex> Search(ProductSearchModel searchModel);
+        //Task<ProductListComplex> Search(ProductSearchModel searchModel);
         Task<List<ProductListItem>> SearchProducts(ProductSearchModel searchModel);
-
-
     }
 }
